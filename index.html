@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Ngôn Ngữ</title>
+<meta name="claude:search" content="Trò chơi học ngoại ngữ dạng bản đồ tàu điện với ba tuyến IELTS 7.5, VSTEP C1 và HSK 3. Người chơi đi qua từng ga chủ đề với flashcard, bài luyện tập có tim và sao, họ từ (word family, phrasal verbs, gốc chữ Hán), shadowing có đọc mẫu, đọc báo có tra nghĩa và mindmap. Có ôn tập ngắt quãng kiểu Leitner, XP, cấp độ và chuỗi ngày học. Giống một ứng dụng học từ vựng kiểu game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful but tidy: a game you open every evening
+   IDEA a metro network map: three lines (IELTS, VSTEP, HSK) leave one hub, each station is a topic
+   PICTURE the live route map on a dark signboard, stations fill and pulse as you progress
+   COLOUR white ground, ink; line colours crimson, cobalt, imperial yellow; dark board #14171c
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro, Noto Sans SC for hanzi
+   LAYOUT laptop: title + stats, full-width map board, line cards in a row; phone: map turns vertical, cards stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#121417,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--pan:light-dark(#f3f4f6,#191c22);--edge:light-dark(#dcdfe5,#2c313b);--ie:light-dark(#d7263d,#ff5d6c);--vs:light-dark(#1f4fd6,#7397ff);--hs:light-dark(#d99a00,#ffc23a);--ok:light-dark(#0c8346,#3ccf83);--bad:light-dark(#c62828,#ff6b6b);--you:light-dark(#fff1b8,#4a3b00);--f:"Be Vietnam Pro",system-ui,sans-serif;--zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 10px}
+.zh{font-family:var(--zh)}
+.mut{color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;max-width:1240px;margin:0 auto}
+.hero p{max-width:60ch;color:var(--mut)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1.5px solid var(--edge);border-radius:999px;background:var(--bg);font-size:14px;cursor:default;white-space:nowrap}
+button.chip{cursor:pointer}
+button.chip:hover{border-color:var(--ink)}
+.chip b{font-size:18px}
+.lvl .bar{width:70px}
+.bar{height:8px;border-radius:9px;background:var(--pan);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--ink));border-radius:9px}
+.board{background:#14171c;padding:8px max(3vw,8px)}
+.board .fig{position:relative;height:420px;max-width:1240px;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ln{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.board text{paint-order:stroke;stroke:#14171c;stroke-width:5px;stroke-linejoin:round;fill:#f2f4f7;font:600 14px var(--f)}
+.board .ss{font-size:13px;fill:#ffd36b;font-weight:400}
+.board .lnm{font-size:15px;font-weight:800}
+.board .hubn{font-size:16px;font-weight:800;fill:#14171c;stroke:none}
+.stn,.hub{cursor:pointer;outline:none}
+.stn:focus-visible circle,.hub:focus-visible circle{stroke-width:8}
+.stn.lock text{fill:#8a93a3}
+.stn:hover .sl{fill:#fff;text-decoration:underline}
+.pulse{fill:none;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+@keyframes pl{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.7}.fc .in{transition:none!important}}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;max-width:1240px;margin:0 auto}
+.lc{border:1.5px solid var(--edge);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c,var(--ink))}
+.lch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lch span{font-size:14px;color:var(--mut);white-space:nowrap}
+.lc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:var(--pan);cursor:pointer;text-align:left}
+.stb:hover{outline:2px solid var(--c)}
+.stb[aria-disabled=true]{opacity:.55}
+.stb .sr{color:var(--c);white-space:nowrap;letter-spacing:1px;flex:none;font-size:14px}
+.goal{font-size:14px;color:var(--mut);margin:0}
+.rv{border-top-color:var(--ink)}
+.rv .big{font-size:44px;font-weight:800;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--edge);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,.stb:focus-visible,.chip:focus-visible,.kid:focus-visible,.gl:focus-visible{outline:3px solid var(--vs);outline-offset:2px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.good{border-color:var(--ok);color:var(--ok)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-block:12px;border-bottom:1.5px solid var(--edge)}
+.sth{background:var(--c);color:var(--fg)}
+.sth .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.sth p{margin:0;font-weight:600;opacity:.9}
+.sth .stars{font-size:28px;letter-spacing:3px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:12px;border-bottom:1.5px solid var(--edge);scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--edge);background:var(--bg);font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--c);color:var(--fg);border-color:var(--c)}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.fcw{display:grid;gap:14px;justify-items:center}
+.fc{width:100%;max-width:560px;height:340px;perspective:1200px;cursor:pointer;outline:none}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;border:2px solid var(--c);background:var(--bg)}
+.front{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.back{transform:rotateY(180deg)}
+.fc:focus-visible .face{outline:3px solid var(--vs)}
+.wbig{font-size:clamp(34px,7vw,56px);font-weight:800;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.wbig.zh{font-size:clamp(48px,10vw,84px);font-weight:700}
+.ph{color:var(--mut);font-size:17px}
+.pos{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--c);color:var(--fg)}
+.vi{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.2}
+.ex{font-size:17px;margin:0}
+.ex mark,.qs mark{background:var(--you);color:inherit;padding:0 3px;border-radius:4px}
+.py{color:var(--mut);font-size:15px;margin:0}
+.exvi{color:var(--mut);font-size:15px;font-style:italic;margin:0}
+.hint{font-size:14px;color:var(--mut);margin:0}
+.wl{list-style:none;margin:0;padding:0;border:1.5px solid var(--edge);border-radius:16px;overflow:hidden}
+.wl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 14px;border-top:1px solid var(--edge)}
+.wl li:first-child{border-top:0}
+.wl li.cur{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.wl b{font-size:17px}
+.wl small{color:var(--mut);font-size:13px}
+.box{font-size:13px;color:var(--mut);white-space:nowrap;align-self:center}
+.quiz{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.qh{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.hearts{color:var(--bad);letter-spacing:2px}
+.qbar{height:10px;border-radius:9px;background:var(--pan);overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--c,var(--ink));transition:width .3s}
+.qk{color:var(--mut);margin:0}
+.qw{font-size:clamp(30px,6vw,48px);font-weight:800;line-height:1.1}
+.qw.zh{font-size:clamp(44px,9vw,72px)}
+.qw.sm{font-size:clamp(22px,4vw,30px)}
+.qs{font-size:20px;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--edge);background:var(--bg);cursor:pointer;font-size:17px;font-weight:600}
+.opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--pan);font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--c,var(--ink))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default;color:inherit}
+.fb{border-radius:14px;padding:14px 16px;display:grid;gap:6px;border:2px solid}
+.fb.ok{border-color:var(--ok)}
+.fb.no{border-color:var(--bad)}
+.fb strong{font-size:18px}
+.res{text-align:center;display:grid;gap:12px;justify-items:center;padding:20px 0}
+.res .stars{font-size:56px;color:var(--hs);letter-spacing:6px;line-height:1}
+.famgrid{display:grid;gap:18px}
+.fam{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);border:1.5px solid var(--edge);border-radius:18px;overflow:hidden}
+.root{background:var(--c);color:var(--fg);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.root b{font-size:34px;line-height:1.1;font-weight:800}
+.root b.zh{font-size:48px}
+.root .btn{background:transparent;color:inherit;border-color:currentColor;margin-top:8px;align-self:start;min-height:40px}
+.kids{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;align-content:start}
+.kid{border-radius:12px;padding:10px 12px;background:var(--pan);border:1.5px solid transparent;display:grid;gap:2px;text-align:left;cursor:pointer;min-height:44px}
+.kid b{font-size:18px}
+.kid .zh{font-size:22px}
+.kid small{color:var(--mut);font-size:13px}
+.kid.hid{border:1.5px dashed var(--edge);background:transparent;place-items:center;color:var(--mut);font-weight:600}
+.kid.mine{border-color:var(--c)}
+.kid .x{justify-self:start;border:0;background:none;color:var(--bad);font-size:13px;padding:0;cursor:pointer;text-decoration:underline}
+.addk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+.addk input{flex:1 1 150px;min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--bg);font-size:16px}
+.panel{border:1.5px solid var(--edge);border-radius:18px;padding:18px;display:grid;gap:12px}
+.sh{border:1.5px solid var(--edge);border-radius:18px;padding:18px;display:grid;gap:8px;margin-bottom:14px}
+.shs{font-size:22px;font-weight:600;margin:0;line-height:1.6}
+.shs.zh{font-size:28px}
+.shs span{padding:2px 4px;border-radius:6px;transition:background .2s}
+.shs span.on{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.shs span.you{background:var(--you);outline:2px solid var(--hs)}
+.sst{font-weight:600;min-height:1.5em;margin:0}
+select{min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--edge);background:var(--bg);font-size:16px}
+.news{max-width:68ch}
+.nt{font-size:18px;line-height:1.8}
+.nt.zh{font-size:22px;line-height:2}
+.gl{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline 2px var(--c);text-underline-offset:4px;cursor:pointer}
+.gl:hover{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.gloss{position:sticky;top:8px;z-index:2;background:var(--pan);border-radius:12px;padding:10px 14px;font-weight:600;min-height:44px;margin:12px 0}
+.note{font-size:13px;color:var(--mut)}
+.nq .q{margin-bottom:18px}
+.nq .opts{grid-template-columns:minmax(0,1fr)}
+.mmfig{position:relative;min-height:300px}
+.mmfig text{font:500 14px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.mmfig .zh{font-family:var(--zh);font-size:16px}
+.mmfig .bl{font-weight:800;fill:#fff;stroke:none}
+.mmfig .cl{font-weight:800;font-size:16px;fill:var(--bg);stroke:none}
+.mmfig .lf{cursor:pointer}
+.mmfig .lf:hover text{text-decoration:underline}
+.boxes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px}
+.boxes div{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:4px;font-size:13px;color:var(--mut)}
+.boxes i{display:block;width:100%;background:var(--ink);border-radius:6px 6px 0 0;min-height:3px}
+.boxes b{color:var(--ink);font-size:14px}
+#toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .25s;z-index:9;max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+input[type=search]{width:100%;max-width:520px;min-height:48px;padding:0 14px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);font-size:16px}
+.lg{margin:26px 0 12px;display:flex;gap:10px;align-items:center}
+.lg i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.fam{grid-template-columns:minmax(0,1fr)}.fc{height:320px}.shs{font-size:19px}.shs.zh{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="app"><p class="band">Đang mở bản đồ…</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ---------- DATA ---------- */
+const L=[
+{id:'ie',name:'IELTS 7.5',c:'--ie',fg:'#fff',br:'#ff4d5e',lang:'en-GB',goal:'Từ vựng học thuật band 7+, collocation và phrasal verb cho Writing, Speaking, Reading.',st:[
+{id:'ie1',name:'Môi trường',en:'Environment',
+w:[['mitigate','/ˈmɪtɪɡeɪt/','v','giảm nhẹ','Planting trees can help {mitigate} the effects of climate change.','Trồng cây có thể giúp giảm nhẹ tác động của biến đổi khí hậu.'],
+['detrimental','/ˌdetrɪˈmentl/','adj','có hại','Plastic waste has a {detrimental} impact on marine life.','Rác thải nhựa gây tác động có hại đến sinh vật biển.'],
+['sustainable','/səˈsteɪnəbl/','adj','bền vững','We need a more {sustainable} approach to farming.','Chúng ta cần một cách làm nông bền vững hơn.'],
+['deplete','/dɪˈpliːt/','v','làm cạn kiệt','Overfishing has {depleted} fish stocks in many oceans.','Đánh bắt quá mức đã làm cạn kiệt nguồn cá ở nhiều đại dương.'],
+['biodiversity','/ˌbaɪəʊdaɪˈvɜːsəti/','n','đa dạng sinh học','Deforestation is the main threat to {biodiversity}.','Phá rừng là mối đe dọa lớn nhất với đa dạng sinh học.'],
+['carbon footprint','/ˌkɑːbən ˈfʊtprɪnt/','phr','lượng khí thải carbon','Cycling to work reduces your {carbon footprint}.','Đạp xe đi làm giúp giảm lượng khí thải carbon của bạn.'],
+['exacerbate','/ɪɡˈzæsəbeɪt/','v','làm trầm trọng thêm','Rising temperatures {exacerbate} droughts.','Nhiệt độ tăng làm hạn hán trầm trọng hơn.'],
+['renewable','/rɪˈnjuːəbl/','adj','tái tạo được','Solar power is a clean, {renewable} source of energy.','Điện mặt trời là nguồn năng lượng sạch, tái tạo được.']],
+f:[['sustain','/səˈsteɪn/','duy trì, chống đỡ',[['sustainable','adj · bền vững','Tourism must become more sustainable.'],['sustainability','n · tính bền vững','Sustainability is now a key business goal.'],['unsustainable','adj · không bền vững','Current levels of consumption are unsustainable.'],['sustained','adj · liên tục, kéo dài','The economy saw sustained growth.'],['sustenance','n · sự nuôi dưỡng, thức ăn','Rice is the main source of sustenance for millions.']]],
+['take','/teɪk/','lấy, cầm',[['take off','cất cánh; cởi ra','The plane took off on time.'],['take away','mang đi; lấy đi','Two coffees to take away, please.'],['take over','tiếp quản','A larger firm took over the company.'],['take up','bắt đầu (một sở thích)','I took up yoga last year.'],['take after','giống (người thân)','She takes after her mother.'],['take on','đảm nhận; tuyển thêm','He took on too many projects.']]]],
+sh:[['Climate change is / arguably the most pressing issue / of our time.','Biến đổi khí hậu có lẽ là vấn đề cấp bách nhất của thời đại chúng ta.'],
+['While renewable energy is becoming cheaper, / the transition / will not happen overnight.','Dù năng lượng tái tạo ngày càng rẻ, quá trình chuyển đổi sẽ không diễn ra trong một sớm một chiều.'],
+['It could be argued that / individuals have a role to play, / but governments must lead.','Có thể nói rằng mỗi cá nhân đều có vai trò, nhưng chính phủ phải dẫn dắt.']],
+n:{t:'Sponge cities soak up the rain',tv:'Thành phố "bọt biển" hút nước mưa',x:'Faced with increasingly severe flooding, a growing number of cities are redesigning their streets to [[absorb|hấp thụ]] rainwater rather than channel it away. These so-called sponge cities use parks, wetlands and permeable pavements to store water during storms. Supporters argue that the approach can [[mitigate|giảm nhẹ]] flood damage while also boosting [[biodiversity|đa dạng sinh học]]. Critics, however, point out that retrofitting old [[infrastructure|cơ sở hạ tầng]] is costly and slow. Even so, planners insist that doing nothing would be far more [[detrimental|có hại]] in the long run, as climate change is expected to [[exacerbate|làm trầm trọng thêm]] extreme weather.',
+q:[['What do sponge cities mainly do?',['Store rainwater using green spaces','Pump floodwater into the sea','Build higher walls along rivers'],0],['What is the main criticism of the idea?',['Upgrading old infrastructure is expensive and slow','It harms wildlife in cities','It makes flooding worse'],0]]}},
+{id:'ie2',name:'Công nghệ',en:'Technology',
+w:[['unprecedented','/ʌnˈpresɪdentɪd/','adj','chưa từng có','The internet has grown at an {unprecedented} rate.','Internet đã phát triển với tốc độ chưa từng có.'],
+['automation','/ˌɔːtəˈmeɪʃn/','n','tự động hóa','{Automation} could replace millions of factory jobs.','Tự động hóa có thể thay thế hàng triệu việc làm trong nhà máy.'],
+['obsolete','/ˈɒbsəliːt/','adj','lỗi thời','Fax machines are now almost {obsolete}.','Máy fax giờ gần như đã lỗi thời.'],
+['infringe','/ɪnˈfrɪndʒ/','v','xâm phạm','Facial recognition may {infringe} on our right to privacy.','Nhận diện khuôn mặt có thể xâm phạm quyền riêng tư của chúng ta.'],
+['proliferation','/prəˌlɪfəˈreɪʃn/','n','sự gia tăng nhanh','The {proliferation} of fake news is a serious concern.','Sự lan tràn của tin giả là mối lo ngại nghiêm trọng.'],
+['breakthrough','/ˈbreɪkθruː/','n','bước đột phá','Scientists have made a major {breakthrough} in battery technology.','Các nhà khoa học đã có bước đột phá lớn về công nghệ pin.'],
+['reliance','/rɪˈlaɪəns/','n','sự phụ thuộc','Our {reliance} on smartphones is growing every year.','Sự phụ thuộc của chúng ta vào điện thoại tăng lên mỗi năm.'],
+['double-edged sword','/ˌdʌbl edʒd ˈsɔːd/','phr','con dao hai lưỡi','Social media is a {double-edged sword}.','Mạng xã hội là con dao hai lưỡi.']],
+f:[['rely','/rɪˈlaɪ/','dựa vào',[['reliance','n · sự phụ thuộc','Try to reduce your reliance on caffeine.'],['reliable','adj · đáng tin cậy','Is this source reliable?'],['reliability','n · độ tin cậy','The reliability of the data is questionable.'],['unreliable','adj · không đáng tin','The bus service is unreliable.'],['reliant','adj · phụ thuộc (on)','The region is reliant on tourism.']]],
+['break','/breɪk/','làm vỡ, phá',[['breakthrough','n · bước đột phá','It was a medical breakthrough.'],['break down','hỏng; suy sụp','My car broke down on the motorway.'],['break out','bùng phát','War broke out in 1914.'],['outbreak','n · sự bùng phát','There was an outbreak of flu.'],['break into','đột nhập; thâm nhập thị trường','The brand broke into the Asian market.']]]],
+sh:[['Technology has advanced / at an unprecedented pace / over the past two decades.','Công nghệ đã tiến bộ với tốc độ chưa từng có trong hai thập kỷ qua.'],
+['Our growing reliance on smartphones / is, in many ways, / a double-edged sword.','Sự phụ thuộc ngày càng lớn vào điện thoại, theo nhiều cách, là con dao hai lưỡi.'],
+['Many traditional jobs / may soon become obsolete / due to automation.','Nhiều nghề truyền thống có thể sớm lỗi thời vì tự động hóa.']],
+n:{t:'AI tutors enter the classroom',tv:'Gia sư AI vào lớp học',x:'Schools in several countries are piloting AI tutors that adapt lessons to each student\'s pace. Early results suggest an [[unprecedented|chưa từng có]] level of personalisation: students who struggled with maths made noticeable progress within a term. Yet teachers warn against excessive [[reliance|sự phụ thuộc]] on software. Some fear that the [[proliferation|sự gia tăng nhanh]] of such tools could [[infringe|xâm phạm]] on pupils\' privacy, since the systems collect vast amounts of data. As one head teacher put it, the technology is a [[double-edged sword|con dao hai lưỡi]]: a genuine [[breakthrough|bước đột phá]] if used wisely, but a risk if it replaces human judgement.',
+q:[['What did the early results show?',['Personalised lessons helped weaker students','Teachers worked fewer hours','Schools saved a lot of money'],0],['Why are some people worried?',['Pupils\' data could be misused','AI tutors are too slow','Students dislike computers'],0]]}},
+{id:'ie3',name:'Giáo dục',en:'Education',
+w:[['curriculum','/kəˈrɪkjələm/','n','chương trình học','Coding has been added to the school {curriculum}.','Lập trình đã được đưa vào chương trình học ở trường.'],
+['vocational','/vəʊˈkeɪʃənl/','adj','(thuộc) dạy nghề','{Vocational} training prepares students for specific jobs.','Đào tạo nghề chuẩn bị cho học sinh những công việc cụ thể.'],
+['literacy','/ˈlɪtərəsi/','n','khả năng đọc viết','Adult {literacy} rates have improved dramatically.','Tỷ lệ biết đọc biết viết ở người lớn đã cải thiện đáng kể.'],
+['compulsory','/kəmˈpʌlsəri/','adj','bắt buộc','Education is {compulsory} until the age of 15.','Giáo dục là bắt buộc đến 15 tuổi.'],
+['rote learning','/ˌrəʊt ˈlɜːnɪŋ/','phr','học vẹt','{Rote learning} rarely leads to deep understanding.','Học vẹt hiếm khi dẫn đến hiểu sâu.'],
+['foster','/ˈfɒstə(r)/','v','nuôi dưỡng, thúc đẩy','Group projects {foster} teamwork and communication.','Dự án nhóm thúc đẩy tinh thần đồng đội và giao tiếp.'],
+['disparity','/dɪˈspærəti/','n','sự chênh lệch','There is a huge {disparity} between urban and rural schools.','Có sự chênh lệch rất lớn giữa trường thành thị và nông thôn.'],
+['tuition fees','/tjuˈɪʃn fiːz/','phr','học phí','Many students take part-time jobs to pay their {tuition fees}.','Nhiều sinh viên làm thêm để trả học phí.']],
+f:[['educate','/ˈedʒukeɪt/','giáo dục',[['education','n · nền giáo dục','Education is a basic right.'],['educational','adj · mang tính giáo dục','This is an educational game.'],['educator','n · nhà giáo dục','Educators must adapt to new technology.'],['educated','adj · có học thức','She made an educated guess.'],['well-educated','adj · được giáo dục tốt','The country has a well-educated workforce.']]],
+['look','/lʊk/','nhìn',[['look up','tra cứu','Look up new words in a dictionary.'],['look into','điều tra, xem xét','The police are looking into the case.'],['look after','chăm sóc','Who looks after your cat?'],['look forward to','mong chờ','I look forward to hearing from you.'],['look down on','coi thường','Never look down on others.']]]],
+sh:[['In my view, / education should foster curiosity / rather than rote learning.','Theo tôi, giáo dục nên nuôi dưỡng sự tò mò thay vì học vẹt.'],
+['Tuition fees have risen sharply, / which may widen the disparity / between rich and poor students.','Học phí tăng mạnh, điều này có thể nới rộng chênh lệch giữa sinh viên giàu và nghèo.'],
+['Learning a foreign language / is no longer optional; / it is practically compulsory.','Học ngoại ngữ không còn là lựa chọn; nó gần như bắt buộc.']],
+n:{t:'Should exams be scrapped?',tv:'Có nên bỏ thi cử?',x:'A recent report has reignited the debate over whether exams encourage [[rote learning|học vẹt]] at the expense of genuine understanding. The authors argue that the national [[curriculum|chương trình học]] should place more emphasis on projects that [[foster|nuôi dưỡng]] creativity and teamwork. They also highlight a widening [[disparity|sự chênh lệch]] between wealthy and poorer regions, where basic [[literacy|khả năng đọc viết]] rates remain stubbornly low. Not everyone agrees. Some educators insist that exams remain the fairest way to compare students, and that [[vocational|dạy nghề]] routes already offer an alternative for those who learn better by doing.',
+q:[['According to the report, what should the curriculum focus on more?',['Projects that develop creativity','More frequent exams','Memorising facts'],0],['What do some educators believe?',['Exams are the fairest way to compare students','Exams should be removed completely','Literacy is no longer a problem'],0]]}}]},
+{id:'vs',name:'VSTEP C1',c:'--vs',fg:'#fff',br:'#5a85ff',lang:'en-GB',goal:'Chủ đề công việc, xã hội, khoa học ở mức C1 cho cả 4 kỹ năng VSTEP.',st:[
+{id:'vs1',name:'Công việc',en:'Work & career',
+w:[['remuneration','/rɪˌmjuːnəˈreɪʃn/','n','thù lao, tiền lương','The job offers attractive {remuneration} and benefits.','Công việc này có mức thù lao và phúc lợi hấp dẫn.'],
+['burnout','/ˈbɜːnaʊt/','n','tình trạng kiệt sức','Working twelve hours a day led to {burnout}.','Làm việc mười hai tiếng mỗi ngày dẫn đến kiệt sức.'],
+['delegate','/ˈdelɪɡeɪt/','v','giao việc, ủy quyền','A good leader knows how to {delegate} tasks.','Một nhà lãnh đạo giỏi biết cách giao việc.'],
+['meticulous','/məˈtɪkjələs/','adj','tỉ mỉ','She is {meticulous} about checking every detail.','Cô ấy rất tỉ mỉ khi kiểm tra từng chi tiết.'],
+['incentive','/ɪnˈsentɪv/','n','sự khuyến khích, động lực','Bonuses provide an {incentive} to work harder.','Tiền thưởng là động lực để làm việc chăm chỉ hơn.'],
+['redundancy','/rɪˈdʌndənsi/','n','sự cắt giảm nhân sự','The factory announced 200 {redundancies}.','Nhà máy thông báo cắt giảm 200 nhân sự.'],
+['work-life balance','/ˌwɜːk laɪf ˈbæləns/','phr','cân bằng công việc – cuộc sống','Remote work can improve your {work-life balance}.','Làm việc từ xa có thể cải thiện sự cân bằng công việc – cuộc sống.'],
+['proactive','/prəʊˈæktɪv/','adj','chủ động','Employers value staff who are {proactive}.','Nhà tuyển dụng đánh giá cao nhân viên chủ động.']],
+f:[['employ','/ɪmˈplɔɪ/','thuê, tuyển dụng',[['employer','n · người sử dụng lao động','My employer pays for training.'],['employee','n · nhân viên','The company has 500 employees.'],['employment','n · việc làm','Employment rates have risen.'],['unemployment','n · sự thất nghiệp','Youth unemployment is a concern.'],['unemployed','adj · thất nghiệp','He has been unemployed for months.'],['employable','adj · dễ được tuyển','Skills make graduates more employable.']]],
+['put','/pʊt/','đặt, để',[['put off','hoãn lại','Don\'t put off your homework.'],['put up with','chịu đựng','I can\'t put up with the noise.'],['put forward','đề xuất','She put forward a new plan.'],['put aside','để dành','Put aside some money each month.'],['put out','dập tắt','Firefighters put out the blaze.']]]],
+sh:[['Effective managers know / when and how / to delegate tasks.','Người quản lý giỏi biết khi nào và làm thế nào để giao việc.'],
+['Long hours without rest / can quickly lead to burnout.','Làm việc nhiều giờ không nghỉ có thể nhanh chóng dẫn đến kiệt sức.'],
+['Being proactive / rather than reactive / is what sets great employees apart.','Chủ động thay vì bị động là điều làm nên nhân viên xuất sắc.']],
+n:{t:'The rise of the four-day week',tv:'Tuần làm việc bốn ngày lên ngôi',x:'After a six-month trial involving more than sixty companies, most firms have decided to keep the four-day working week. Managers reported that staff became more [[proactive|chủ động]] and that cases of [[burnout|kiệt sức]] fell sharply. Crucially, [[remuneration|thù lao]] stayed the same, so employees saw the extra day off as a powerful [[incentive|động lực]] to work efficiently. Not every sector can adapt so easily, though. Hospitals and schools, for instance, would need to hire more staff, and some small businesses fear [[redundancy|cắt giảm nhân sự]] costs if productivity drops. Nevertheless, the trial suggests that a better [[work-life balance|cân bằng công việc – cuộc sống]] need not come at the expense of output.',
+q:[['What happened to burnout during the trial?',['It fell sharply','It stayed the same','It increased'],0],['Which sectors may find it harder to adapt?',['Hospitals and schools','Software companies','Banks'],0]]}},
+{id:'vs2',name:'Xã hội',en:'Society',
+w:[['inequality','/ˌɪnɪˈkwɒləti/','n','sự bất bình đẳng','Income {inequality} has risen in many countries.','Bất bình đẳng thu nhập đã tăng ở nhiều quốc gia.'],
+['marginalised','/ˈmɑːdʒɪnəlaɪzd/','adj','bị gạt ra lề xã hội','The policy aims to support {marginalised} communities.','Chính sách nhằm hỗ trợ các cộng đồng bị gạt ra lề.'],
+['cohesion','/kəʊˈhiːʒn/','n','sự gắn kết','Festivals help build social {cohesion}.','Lễ hội giúp xây dựng sự gắn kết xã hội.'],
+['affluent','/ˈæfluənt/','adj','giàu có','They grew up in an {affluent} neighbourhood.','Họ lớn lên ở một khu dân cư giàu có.'],
+['alleviate','/əˈliːvieɪt/','v','làm giảm bớt','Microloans can help {alleviate} poverty.','Các khoản vay nhỏ có thể giúp giảm bớt nghèo đói.'],
+['discrimination','/dɪˌskrɪmɪˈneɪʃn/','n','sự phân biệt đối xử','Age {discrimination} is still common in hiring.','Phân biệt tuổi tác vẫn phổ biến trong tuyển dụng.'],
+['welfare','/ˈwelfeə(r)/','n','phúc lợi','The government increased spending on {welfare}.','Chính phủ tăng chi tiêu cho phúc lợi.'],
+['urbanisation','/ˌɜːbənaɪˈzeɪʃn/','n','đô thị hóa','Rapid {urbanisation} puts pressure on housing.','Đô thị hóa nhanh gây áp lực lên nhà ở.']],
+f:[['equal','/ˈiːkwəl/','bằng nhau',[['equality','n · sự bình đẳng','Gender equality benefits everyone.'],['inequality','n · sự bất bình đẳng','Social inequality is growing.'],['equally','adv · như nhau','Share the work equally.'],['equalise','v · làm cân bằng','Policies aim to equalise opportunities.'],['unequal','adj · không đồng đều','Wealth is unequal across regions.']]],
+['come','/kʌm/','đến',[['come up with','nghĩ ra','She came up with a brilliant idea.'],['come across','tình cờ thấy','I came across an old photo.'],['come down with','bị (ốm)','He came down with flu.'],['come about','xảy ra','How did the change come about?'],['come up against','đối mặt (khó khăn)','We came up against strong opposition.']]]],
+sh:[['Urbanisation has created opportunities, / but it has also widened / the gap between rich and poor.','Đô thị hóa tạo ra cơ hội nhưng cũng nới rộng khoảng cách giàu nghèo.'],
+['Governments should do more / to alleviate poverty / in rural areas.','Chính phủ nên làm nhiều hơn để giảm nghèo ở nông thôn.'],
+['Social cohesion depends on / everyone feeling / that they belong.','Sự gắn kết xã hội phụ thuộc vào việc mọi người cảm thấy mình thuộc về nơi đó.']],
+n:{t:'Bridging the urban divide',tv:'Thu hẹp khoảng cách đô thị',x:'Rapid [[urbanisation|đô thị hóa]] has brought prosperity to many cities, but it has also deepened [[inequality|bất bình đẳng]]. In some districts, [[affluent|giàu có]] residents live only a few streets away from families who struggle to pay rent. A new community programme aims to [[alleviate|làm giảm bớt]] this gap by offering free training and childcare to [[marginalised|bị gạt ra lề]] groups. Organisers believe that shared spaces such as libraries and sports centres can strengthen social [[cohesion|sự gắn kết]]. Critics argue that without broader [[welfare|phúc lợi]] reform, such projects will only treat the symptoms.',
+q:[['What does the programme offer?',['Free training and childcare','Cheaper housing','Higher salaries'],0],['What do critics say?',['Wider welfare reform is also needed','The programme is too expensive','Libraries should be closed'],0]]}},
+{id:'vs3',name:'Khoa học',en:'Science & health',
+w:[['hypothesis','/haɪˈpɒθəsɪs/','n','giả thuyết','The experiment was designed to test the {hypothesis}.','Thí nghiệm được thiết kế để kiểm chứng giả thuyết.'],
+['empirical','/ɪmˈpɪrɪkl/','adj','dựa trên thực nghiệm','There is little {empirical} evidence for this claim.','Có rất ít bằng chứng thực nghiệm cho nhận định này.'],
+['sedentary','/ˈsedntri/','adj','ít vận động','A {sedentary} lifestyle increases the risk of obesity.','Lối sống ít vận động làm tăng nguy cơ béo phì.'],
+['contagious','/kənˈteɪdʒəs/','adj','dễ lây','Measles is highly {contagious}.','Bệnh sởi rất dễ lây.'],
+['advocate','/ˈædvəkeɪt/','v','ủng hộ, chủ trương','Many doctors {advocate} a plant-based diet.','Nhiều bác sĩ ủng hộ chế độ ăn dựa trên thực vật.'],
+['susceptible','/səˈseptəbl/','adj','dễ bị ảnh hưởng','Children are more {susceptible} to infections.','Trẻ em dễ bị nhiễm trùng hơn.'],
+['conducive','/kənˈdjuːsɪv/','adj','có lợi cho (+ to)','A quiet room is {conducive} to studying.','Một căn phòng yên tĩnh rất có lợi cho việc học.'],
+['undermine','/ˌʌndəˈmaɪn/','v','làm suy yếu','Lack of sleep can {undermine} your immune system.','Thiếu ngủ có thể làm suy yếu hệ miễn dịch.']],
+f:[['prevent','/prɪˈvent/','ngăn chặn',[['prevention','n · sự phòng ngừa','Prevention is better than cure.'],['preventive','adj · phòng ngừa','Preventive medicine saves lives.'],['preventable','adj · có thể phòng tránh','Many deaths are preventable.']]],
+['give','/ɡɪv/','cho, đưa',[['give up','từ bỏ','Never give up on your goals.'],['give in','nhượng bộ','The government refused to give in.'],['give away','cho đi; tiết lộ','Don\'t give away the ending!'],['give off','tỏa ra (mùi, nhiệt)','The engine gives off fumes.'],['give out','phân phát; cạn kiệt','Volunteers gave out food.']]]],
+sh:[['Scientists must test every hypothesis / against empirical evidence.','Các nhà khoa học phải kiểm chứng mọi giả thuyết bằng bằng chứng thực nghiệm.'],
+['A sedentary lifestyle / makes people more susceptible / to chronic diseases.','Lối sống ít vận động khiến con người dễ mắc bệnh mãn tính hơn.'],
+['Regular sleep and exercise / are conducive to / better concentration.','Ngủ và tập thể dục đều đặn có lợi cho khả năng tập trung.']],
+n:{t:'Is sitting the new smoking?',tv:'Ngồi nhiều có hại như hút thuốc?',x:'A large study published this year adds to the [[empirical|thực nghiệm]] evidence that a [[sedentary|ít vận động]] lifestyle can seriously [[undermine|làm suy yếu]] long-term health. Researchers tracked thousands of office workers for a decade and found that those who sat for more than ten hours a day were more [[susceptible|dễ bị]] to heart disease. The original [[hypothesis|giả thuyết]], that regular exercise would cancel out the effects, was only partly confirmed. Doctors now [[advocate|ủng hộ]] short breaks every hour and say that standing desks create an environment [[conducive|có lợi]] to better habits.',
+q:[['Who was more susceptible to heart disease?',['People who sat over ten hours a day','People who exercised daily','People who used standing desks'],0],['What do doctors now recommend?',['Taking short breaks every hour','Quitting office jobs','Exercising only at weekends'],0]]}}]},
+{id:'hs',name:'HSK 3',c:'--hs',fg:'#1a1300',br:'#ffbf1f',lang:'zh-CN',goal:'Từ vựng HSK 3 kèm pinyin, câu mẫu, gốc chữ Hán và đọc hiểu ngắn.',st:[
+{id:'hs1',name:'Trường học',en:'学校 · xuéxiào',
+w:[['年级','niánjí','n','khối lớp, năm học','我妹妹上三{年级}。','Em gái tôi học lớp ba.','Wǒ mèimei shàng sān niánjí.'],
+['作业','zuòyè','n','bài tập về nhà','我还没做完{作业}。','Tôi vẫn chưa làm xong bài tập.','Wǒ hái méi zuòwán zuòyè.'],
+['考试','kǎoshì','n','kỳ thi; thi','明天有数学{考试}。','Ngày mai có bài thi toán.','Míngtiān yǒu shùxué kǎoshì.'],
+['成绩','chéngjì','n','thành tích, điểm số','他的{成绩}越来越好。','Điểm của cậu ấy ngày càng tốt.','Tā de chéngjì yuè lái yuè hǎo.'],
+['复习','fùxí','v','ôn tập','考试以前要好好{复习}。','Trước khi thi phải ôn tập kỹ.','Kǎoshì yǐqián yào hǎohǎo fùxí.'],
+['练习','liànxí','v','luyện tập','我每天{练习}说汉语。','Mỗi ngày tôi luyện nói tiếng Trung.','Wǒ měi tiān liànxí shuō Hànyǔ.'],
+['认真','rènzhēn','adj','nghiêm túc, chăm chỉ','她学习非常{认真}。','Cô ấy học rất nghiêm túc.','Tā xuéxí fēicháng rènzhēn.'],
+['努力','nǔlì','adj','cố gắng','只要{努力}，就能成功。','Chỉ cần cố gắng là sẽ thành công.','Zhǐyào nǔlì, jiù néng chénggōng.']],
+f:[['学','xué','học',[['学生','xuésheng','học sinh','我是学生。'],['学习','xuéxí','học tập','我在学习汉语。'],['学校','xuéxiào','trường học','我们的学校很大。'],['同学','tóngxué','bạn học','他是我的同学。'],['大学','dàxué','đại học','她在大学学习。'],['留学','liúxué','du học','我想去中国留学。']]],
+['习','xí','luyện; thói quen',[['学习','xuéxí','học tập','我们一起学习吧。'],['复习','fùxí','ôn tập','考试前要复习。'],['练习','liànxí','luyện tập','每天练习写汉字。'],['习惯','xíguàn','thói quen; quen','我习惯早上喝茶。']]]],
+sh:[['我每天晚上 / 都复习汉语。','Tối nào tôi cũng ôn tiếng Trung.','Wǒ měi tiān wǎnshang / dōu fùxí Hànyǔ.'],
+['考试以前，/ 我们要认真准备。','Trước khi thi, chúng ta phải chuẩn bị nghiêm túc.','Kǎoshì yǐqián, / wǒmen yào rènzhēn zhǔnbèi.'],
+['他的成绩 / 越来越好了。','Điểm của cậu ấy ngày càng tốt hơn.','Tā de chéngjì / yuè lái yuè hǎo le.']],
+n:{t:'新学期开始了',tv:'Học kỳ mới bắt đầu',x:'新[[学期|xuéqī · học kỳ]]开始了。很多学生觉得三[[年级|niánjí · khối lớp]]的[[作业|zuòyè · bài tập]]比以前多，[[考试|kǎoshì · kỳ thi]]也更难。老师说：“如果每天[[认真|rènzhēn · nghiêm túc]][[复习|fùxí · ôn tập]]，[[成绩|chéngjì · điểm số]]一定会[[提高|tígāo · nâng cao]]。”小明[[决定|juédìng · quyết định]]每天晚上[[练习|liànxí · luyện tập]]一个小时汉语。',
+py:'Xīn xuéqī kāishǐ le. Hěn duō xuésheng juéde sān niánjí de zuòyè bǐ yǐqián duō, kǎoshì yě gèng nán. Lǎoshī shuō: “Rúguǒ měi tiān rènzhēn fùxí, chéngjì yídìng huì tígāo.” Xiǎo Míng juédìng měi tiān wǎnshang liànxí yí ge xiǎoshí Hànyǔ.',
+q:[['小明每天晚上做什么？(Tiểu Minh làm gì mỗi tối?)',['练习汉语','看电视','打篮球'],0],['老师说怎么做成绩会提高？(Cô giáo nói làm gì để điểm tăng?)',['每天认真复习','多玩游戏','早点睡觉'],0]]}},
+{id:'hs2',name:'Đời sống',en:'生活 · shēnghuó',
+w:[['习惯','xíguàn','n','thói quen; quen','我{习惯}早上喝一杯茶。','Tôi quen uống một tách trà vào buổi sáng.','Wǒ xíguàn zǎoshang hē yì bēi chá.'],
+['打扫','dǎsǎo','v','quét dọn','周末我{打扫}房间。','Cuối tuần tôi dọn phòng.','Zhōumò wǒ dǎsǎo fángjiān.'],
+['冰箱','bīngxiāng','n','tủ lạnh','{冰箱}里有牛奶。','Trong tủ lạnh có sữa.','Bīngxiāng lǐ yǒu niúnǎi.'],
+['方便','fāngbiàn','adj','tiện lợi','住在这儿买东西很{方便}。','Sống ở đây mua đồ rất tiện.','Zhù zài zhèr mǎi dōngxi hěn fāngbiàn.'],
+['环境','huánjìng','n','môi trường','这儿的{环境}很安静。','Môi trường ở đây rất yên tĩnh.','Zhèr de huánjìng hěn ānjìng.'],
+['邻居','línjū','n','hàng xóm','我的{邻居}很热情。','Hàng xóm của tôi rất nhiệt tình.','Wǒ de línjū hěn rèqíng.'],
+['健康','jiànkāng','adj','khỏe mạnh; sức khỏe','多吃水果对{健康}好。','Ăn nhiều trái cây tốt cho sức khỏe.','Duō chī shuǐguǒ duì jiànkāng hǎo.'],
+['锻炼','duànliàn','v','rèn luyện thân thể','爷爷每天早上{锻炼}身体。','Ông nội tập thể dục mỗi sáng.','Yéye měi tiān zǎoshang duànliàn shēntǐ.']],
+f:[['生','shēng','sinh ra; sống',[['生活','shēnghuó','cuộc sống','我很喜欢这里的生活。'],['生日','shēngrì','sinh nhật','今天是我的生日。'],['医生','yīshēng','bác sĩ','我妈妈是医生。'],['先生','xiānsheng','ông, ngài','王先生在吗？'],['生病','shēngbìng','bị ốm','他生病了，没来上课。'],['发生','fāshēng','xảy ra','发生了什么事？']]],
+['电','diàn','điện',[['电视','diànshì','ti vi','我不常看电视。'],['电脑','diànnǎo','máy tính','这台电脑很新。'],['电话','diànhuà','điện thoại','给我打电话吧。'],['电影','diànyǐng','phim','我们去看电影吧。'],['电梯','diàntī','thang máy','电梯在那边。']]]],
+sh:[['我习惯每天早上 / 锻炼身体。','Tôi quen tập thể dục mỗi sáng.','Wǒ xíguàn měi tiān zǎoshang / duànliàn shēntǐ.'],
+['周末我和妈妈 / 一起打扫房间。','Cuối tuần tôi và mẹ cùng dọn phòng.','Zhōumò wǒ hé māma / yìqǐ dǎsǎo fángjiān.'],
+['这里的环境很好，/ 买东西也很方便。','Môi trường ở đây rất tốt, mua đồ cũng rất tiện.','Zhèlǐ de huánjìng hěn hǎo, / mǎi dōngxi yě hěn fāngbiàn.']],
+n:{t:'我的邻居王阿姨',tv:'Dì Vương hàng xóm của tôi',x:'我的[[邻居|línjū · hàng xóm]]王阿姨今年六十岁了，但是身体非常[[健康|jiànkāng · khỏe mạnh]]。她有一个好[[习惯|xíguàn · thói quen]]：每天早上去公园[[锻炼|duànliàn · rèn luyện]]。她说，这里的[[环境|huánjìng · môi trường]]好，空气也很[[新鲜|xīnxiān · trong lành]]。回家以后，她还会[[打扫|dǎsǎo · quét dọn]]房间。',
+py:'Wǒ de línjū Wáng āyí jīnnián liùshí suì le, dànshì shēntǐ fēicháng jiànkāng. Tā yǒu yí ge hǎo xíguàn: měi tiān zǎoshang qù gōngyuán duànliàn. Tā shuō, zhèlǐ de huánjìng hǎo, kōngqì yě hěn xīnxiān. Huí jiā yǐhòu, tā hái huì dǎsǎo fángjiān.',
+q:[['王阿姨多大了？(Dì Vương bao nhiêu tuổi?)',['六十岁','五十岁','七十岁'],0],['她每天早上去哪儿？(Mỗi sáng dì đi đâu?)',['公园','超市','学校'],0]]}},
+{id:'hs3',name:'Du lịch',en:'旅游 · lǚyóu',
+w:[['护照','hùzhào','n','hộ chiếu','别忘了带{护照}。','Đừng quên mang hộ chiếu.','Bié wàngle dài hùzhào.'],
+['行李箱','xínglixiāng','n','vali','我的{行李箱}太重了。','Vali của tôi nặng quá.','Wǒ de xínglixiāng tài zhòng le.'],
+['地图','dìtú','n','bản đồ','请给我一张{地图}。','Cho tôi một tấm bản đồ.','Qǐng gěi wǒ yì zhāng dìtú.'],
+['机场','jīchǎng','n','sân bay','我们几点去{机场}？','Mấy giờ chúng ta ra sân bay?','Wǒmen jǐ diǎn qù jīchǎng?'],
+['宾馆','bīnguǎn','n','khách sạn','这家{宾馆}很干净。','Khách sạn này rất sạch.','Zhè jiā bīnguǎn hěn gānjìng.'],
+['检查','jiǎnchá','v','kiểm tra','请{检查}一下你的行李。','Hãy kiểm tra hành lý của bạn.','Qǐng jiǎnchá yíxià nǐ de xíngli.'],
+['附近','fùjìn','n','gần đây, lân cận','{附近}有银行吗？','Gần đây có ngân hàng không?','Fùjìn yǒu yínháng ma?'],
+['着急','zháojí','adj','sốt ruột, lo lắng','别{着急}，慢慢来。','Đừng sốt ruột, từ từ thôi.','Bié zháojí, mànmàn lái.']],
+f:[['机','jī','máy; cơ hội',[['飞机','fēijī','máy bay','我坐飞机去上海。'],['机场','jīchǎng','sân bay','机场离这儿很远。'],['手机','shǒujī','điện thoại di động','我的手机没电了。'],['司机','sījī','tài xế','他是出租车司机。'],['机会','jīhuì','cơ hội','这是一个好机会。']]],
+['车','chē','xe',[['汽车','qìchē','ô tô','这辆汽车很贵。'],['火车','huǒchē','tàu hỏa','我们坐火车去吧。'],['出租车','chūzūchē','taxi','我们坐出租车吧。'],['自行车','zìxíngchē','xe đạp','我骑自行车上班。'],['车站','chēzhàn','bến xe, nhà ga','车站就在前面。']]]],
+sh:[['请问，/ 附近有宾馆吗？','Xin hỏi, gần đây có khách sạn không?','Qǐngwèn, / fùjìn yǒu bīnguǎn ma?'],
+['别着急，/ 我们还有一个小时。','Đừng sốt ruột, chúng ta còn một tiếng nữa.','Bié zháojí, / wǒmen hái yǒu yí ge xiǎoshí.'],
+['去机场以前，/ 要检查一下护照。','Trước khi ra sân bay, phải kiểm tra hộ chiếu.','Qù jīchǎng yǐqián, / yào jiǎnchá yíxià hùzhào.']],
+n:{t:'去北京旅游',tv:'Đi du lịch Bắc Kinh',x:'上个月，我坐飞机去北京[[旅游|lǚyóu · du lịch]]。到了[[机场|jīchǎng · sân bay]]，我才[[发现|fāxiàn · phát hiện]]忘了带[[地图|dìtú · bản đồ]]。我有点儿[[着急|zháojí · sốt ruột]]，一位[[司机|sījī · tài xế]]告诉我，[[宾馆|bīnguǎn · khách sạn]]就在[[附近|fùjìn · gần đây]]，走路十分钟就到了。',
+py:'Shàng ge yuè, wǒ zuò fēijī qù Běijīng lǚyóu. Dàole jīchǎng, wǒ cái fāxiàn wàngle dài dìtú. Wǒ yǒudiǎnr zháojí, yí wèi sījī gàosu wǒ, bīnguǎn jiù zài fùjìn, zǒulù shí fēnzhōng jiù dào le.',
+q:[['我忘了带什么？(Tôi quên mang gì?)',['地图','护照','手机'],0],['宾馆离机场远吗？(Khách sạn có xa sân bay không?)',['不远，走路十分钟','很远，要坐火车','在另一个城市'],0]]}}]}];
+
+const POS={n:'Danh từ',v:'Động từ',adj:'Tính từ',phr:'Cụm từ',adv:'Trạng từ'};
+const TABS=[['card','Flashcard'],['quiz','Luyện tập'],['fam','Họ từ'],['shadow','Shadowing'],['news','Đọc báo'],['map','Mindmap']];
+const INT=[0,1,2,4,8,16,32];
+const ST={},WORDS={};
+L.forEach(l=>l.st.forEach((s,i)=>{s.line=l;s.i=i;ST[s.id]=s;s.words=s.w.map((a,j)=>{const o={k:s.id+':'+j,w:a[0],ph:a[1],pos:a[2],vi:a[3],ex:a[4],exVi:a[5],exPy:a[6]||'',lang:l.lang,line:l,st:s};WORDS[o.k]=o;return o})}));
+const isZh=l=>l.lang==='zh-CN';
+
+/* ---------- STATE ---------- */
+const KEY='metro-ngon-ngu-v1';
+const def=()=>({xp:0,stars:{},srs:{},rev:{},custom:{},news:{},shd:{},streak:0,last:-1,rate:0.9});
+let S=def(),V={v:'home'},Q=null,FC=null,FQ=null,SH=0,NO={},NA={},mmData=[];
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>s.replace(/[{}]/g,'');
+const hl=s=>esc(s).replace(/\{(.+?)\}/g,'<mark>$1</mark>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const unlocked=s=>s.i===0||(S.stars[s.line.st[s.i-1].id]||0)>=1;
+const isNext=s=>unlocked(s)&&!(S.stars[s.id]>0);
+const dueKeys=()=>Object.keys(S.srs).filter(k=>WORDS[k]&&S.srs[k].d<=today());
+const streak=()=>S.last>=today()-1?S.streak:0;
+const kid=(k,zh)=>zh?{w:k[0],py:k[1],vi:k[2],ex:k[3]||''}:{w:k[0],py:'',vi:k[1],ex:k[2]||''};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function gain(n,why){S.xp+=n;const t=today();if(S.last!==t){S.streak=S.last===t-1?S.streak+1:1;S.last=t}save();toast('+'+n+' XP'+(why?' · '+why:''));const st=$('#stats');if(st)st.outerHTML=statsHTML()}
+function grade(k,ok){const e=S.srs[k]||{b:0,d:0};e.b=ok?Math.min(e.b+1,6):0;e.d=today()+(ok?INT[e.b]:0);S.srs[k]=e;save()}
+
+/* ---------- SPEECH ---------- */
+const hasTTS='speechSynthesis' in window;
+const est=(t,lang,r)=>(lang==='zh-CN'?t.replace(/[^一-鿿]/g,'').length*300:t.split(/\s+/).length*380)/(r||1);
+function voice(lang){if(!hasTTS)return null;const vs=speechSynthesis.getVoices(),lc=lang.toLowerCase();return vs.find(v=>v.lang.replace('_','-').toLowerCase()===lc)||vs.find(v=>v.lang.toLowerCase().startsWith(lc.slice(0,2)))||null}
+function say(t,lang,rate,cb){let done=false;const fin=()=>{if(!done){done=true;cb&&cb()}};
+ if(!hasTTS){if(!say.warned){toast('Trình duyệt này không có giọng đọc');say.warned=1}setTimeout(fin,est(t,lang,rate));return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=rate||1;const v=voice(lang);if(v)u.voice=v;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,est(t,lang,rate)+2500)}catch(e){setTimeout(fin,500)}}
+const sayP=(t,l,r)=>new Promise(res=>say(t,l,r,res));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+if(hasTTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+
+/* ---------- VIEWS ---------- */
+function statsHTML(){const lv=Math.floor(S.xp/150)+1,p=Math.round(S.xp%150/150*100),d=dueKeys().length;
+ return `<div class="stats" id="stats"><div class="chip lvl"><b>Cấp ${lv}</b><div class="bar"><i style="width:${p}%"></i></div><span>${S.xp} XP</span></div><div class="chip"><b>${streak()}</b><span>ngày liên tiếp</span></div><button class="chip" data-go="review"><b>${d}</b><span>thẻ đến hạn</span></button></div>`}
+function navHTML(){return `<nav class="nav band"><div class="wrap row" style="justify-content:space-between;width:100%"><button class="btn" data-go="home">← Bản đồ</button>${statsHTML()}</div></nav>`}
+
+function homeHTML(){const due=dueKeys().length,learned=Object.keys(S.srs).length;
+ return `<header class="band"><div class="hero"><div><h1>Metro Ngôn Ngữ</h1><p>Ba tuyến tàu cho ba mục tiêu: IELTS 7.5, VSTEP C1 và HSK 3. Mỗi ga là một chủ đề với flashcard, họ từ, shadowing, đọc báo và mindmap. Đạt ít nhất 1 sao ở phần Luyện tập để mở ga kế tiếp.</p></div>${statsHTML()}</div></header>
+ <section class="board" aria-label="Bản đồ tuyến"><div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Bản đồ ba tuyến học, chạm vào ga để vào học"></svg></div></section>
+ <section class="band"><div class="lines">${L.map(l=>{const got=l.st.reduce((a,s)=>a+(S.stars[s.id]||0),0),mx=l.st.length*3;
+  return `<article class="lc" style="--c:var(${l.c})"><div class="lch"><h2>${l.name}</h2><span>${got}/${mx} sao</span></div><div class="bar"><i style="width:${got/mx*100}%"></i></div>
+  <ol>${l.st.map(s=>`<li><button class="stb" data-go="st:${s.id}" ${unlocked(s)?'':'aria-disabled="true"'}><span>Ga ${s.i+1} · ${esc(s.name)}</span><span class="sr">${unlocked(s)?stars(S.stars[s.id]||0):'Khóa'}</span></button></li>`).join('')}</ol><p class="goal">${esc(l.goal)}</p></article>`}).join('')}
+  <article class="lc rv"><div class="lch"><h2>Ga trung tâm</h2><span>${learned} từ đã học</span></div><div><span class="big">${due}</span> thẻ đến hạn ôn hôm nay</div><p class="goal">Ôn ngắt quãng: trả lời đúng thì thẻ quay lại sau 1, 2, 4, 8… ngày.</p><button class="btn pri" data-go="review">Ôn tập ngay</button><button class="btn" data-go="shop">Xưởng họ từ</button></article></div></section>`}
+
+function stNode(s,x,y,col){const un=unlocked(s),sr=S.stars[s.id]||0;
+ return `<g class="stn ${un?'':'lock'}" data-st="${s.id}" tabindex="0" role="button" aria-label="${esc(s.line.name+', ga '+(s.i+1)+': '+s.name)}">${isNext(s)?`<circle class="pulse" cx="${x}" cy="${y}" r="20" style="stroke:${col}"/>`:''}
+ <circle cx="${x}" cy="${y}" r="14" stroke-width="5" style="fill:${sr?col:'#14171c'};stroke:${un?col:'#5b6270'}"/>
+ <text class="sl" x="${x}" y="${y+36}" text-anchor="middle">${esc(s.name)}</text><text class="ss" x="${x}" y="${y+54}" text-anchor="middle">${un?stars(sr):'Đang khóa'}</text></g>`}
+function drawMap(){const s=document.getElementById('map');if(!s)return;const W=s.clientWidth;if(!W)return;const wide=W>=620,fig=s.parentNode,want=wide?'420px':'560px';
+ if(fig.style.height!==want)fig.style.height=want;
+ const H=parseInt(want),due=dueKeys().length;let o='';
+ if(wide){const hx=100,hy=H/2,ys=[H*.2,H*.5,H*.8],a=Math.max(270,hx+H*.3+80),b=W-70;
+  L.forEach((l,li)=>{const y=ys[li],dy=Math.abs(y-hy),n=l.st.length,step=(b-a)/(n-1);
+   o+=`<path class="ln" d="M${hx} ${hy} L${hx+dy} ${y} L${W-20} ${y}" style="stroke:${l.br}"/><text class="lnm" x="${a+step/2}" y="${y-14}" text-anchor="middle" style="fill:${l.br}">${l.name}</text>`;
+   l.st.forEach((st,k)=>o+=stNode(st,a+k*step,y,l.br))});
+  o+=`<g class="hub" data-hub="1" tabindex="0" role="button" aria-label="Ga trung tâm: ôn tập"><circle cx="${hx}" cy="${hy}" r="24" fill="#fff" stroke="#14171c" stroke-width="4"/><text class="hubn" x="${hx}" y="${hy+6}" text-anchor="middle">${due}</text></g><text x="${hx+14}" y="${hy+48}" text-anchor="end">Ga trung tâm</text><text class="ss" x="${hx+14}" y="${hy+66}" text-anchor="end">Ôn tập</text>`;
+ }else{const hx=W/2,hy=46,xs=[W*.18,W*.5,W*.82],a=hy+W*.32+90,b=H-70;
+  L.forEach((l,li)=>{const x=xs[li],dx=Math.abs(x-hx),n=l.st.length,step=(b-a)/(n-1);
+   o+=`<path class="ln" d="M${hx} ${hy} L${x} ${hy+dx} L${x} ${H-16}" style="stroke:${l.br}"/><text class="lnm" x="${x}" y="${a-34}" text-anchor="middle" style="fill:${l.br}">${l.name}</text>`;
+   l.st.forEach((st,k)=>o+=stNode(st,x,a+k*step,l.br))});
+  o+=`<g class="hub" data-hub="1" tabindex="0" role="button" aria-label="Ga trung tâm: ôn tập"><circle cx="${hx}" cy="${hy}" r="24" fill="#fff" stroke="#14171c" stroke-width="4"/><text class="hubn" x="${hx}" y="${hy+6}" text-anchor="middle">${due}</text></g><text x="${hx+34}" y="${hy-4}">Ga trung tâm</text><text class="ss" x="${hx+34}" y="${hy+14}">Ôn tập</text>`;
+ }
+ s.innerHTML=o}
+const ro=new ResizeObserver(()=>{drawMap();drawMM()});
+
+function stHTML(s){const l=s.line;
+ return navHTML()+`<header class="sth band" style="--c:var(${l.c});--fg:${l.fg}"><div class="wrap"><div><p>${l.name} · Ga ${s.i+1} · <span class="${isZh(l)?'zh':''}">${esc(s.en)}</span></p><h1>${esc(s.name)}</h1></div><div class="stars" aria-label="${S.stars[s.id]||0} sao">${stars(S.stars[s.id]||0)}</div></div></header>
+ <div class="band tabs" role="tablist" style="--c:var(${l.c});--fg:${l.fg}">${TABS.map(([k,t])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${V.tab===k}">${t}</button>`).join('')}</div>
+ <main class="band" style="--c:var(${l.c});--fg:${l.fg}"><div class="wrap" id="pane"></div></main>`}
+
+function pane(){const s=ST[V.id],p=$('#pane');if(!p)return;SH++;if(hasTTS)try{speechSynthesis.cancel()}catch(e){}
+ const f={card:cardHTML,quiz:quizPane,fam:famPane,shadow:shPane,news:newsHTML,map:mmHTML}[V.tab]||cardHTML;p.innerHTML=f(s);if(V.tab==='map')drawMM()}
+
+/* flashcards */
+function cardHTML(s){if(!FC||FC.id!==s.id)FC={id:s.id,i:0,flip:false};const w=s.words[FC.i],zh=isZh(s.line),n=s.words.length;
+ return `<div class="split"><div class="fcw"><div class="fc ${FC.flip?'flip':''}" data-fc="flip" tabindex="0" role="button" aria-label="Thẻ ${FC.i+1}: ${esc(w.w)}. Bấm để lật">
+ <div class="in"><div class="face front"><span class="pos">${POS[w.pos]||w.pos}</span><div class="wbig ${zh?'zh':''}">${esc(w.w)}</div><div class="ph">${esc(w.ph)}</div><span class="hint">Chạm để lật</span></div>
+ <div class="face back"><div class="vi">${esc(w.vi)}</div><p class="ex ${zh?'zh':''}">${hl(w.ex)}</p>${w.exPy?`<p class="py">${esc(w.exPy)}</p>`:''}<p class="exvi">${esc(w.exVi)}</p></div></div></div>
+ <div class="row"><button class="btn" data-fc="prev" aria-label="Thẻ trước">←</button><b>${FC.i+1} / ${n}</b><button class="btn" data-fc="next" aria-label="Thẻ sau">→</button><button class="btn" data-say="${esc(w.w)}" data-lang="${w.lang}">Nghe từ</button><button class="btn" data-say="${esc(plain(w.ex))}" data-lang="${w.lang}">Nghe câu</button></div>
+ <div class="row"><button class="btn bad" data-fc="bad">Chưa nhớ</button><button class="btn good" data-fc="good">Nhớ rồi</button></div>
+ <p class="hint">Phím cách để lật, mũi tên để chuyển thẻ. “Nhớ rồi” đẩy thẻ lên hộp cao hơn, lâu hơn mới phải ôn lại.</p></div>
+ <ul class="wl">${s.words.map((x,j)=>{const e=S.srs[x.k];return `<li class="${j===FC.i?'cur':''}"><div><b class="${zh?'zh':''}">${esc(x.w)}</b> <small>${esc(x.ph)}</small><br><span>${esc(x.vi)}</span></div><span class="box">${e?'Hộp '+e.b:'Chưa học'}</span></li>`}).join('')}</ul></div>`}
+
+/* quiz engine */
+const TYPES=['mean','rev','blank','listen'];
+function startQuiz(items,mode,stId){const off=Math.floor(Math.random()*4);
+ Q={items,mode,stId,i:0,score:0,hearts:mode==='st'?3:0,ans:null,done:false,types:items.map((_,j)=>TYPES[(j+off)%4]),opts:items.map(it=>{const pool=mode==='st'?it.st.words:Object.values(WORDS).filter(w=>w.line===it.line);return shuffle([it,...shuffle(pool.filter(w=>w.w!==it.w&&w.vi!==it.vi)).slice(0,3)])})};
+ qSpeak()}
+function qSpeak(){if(Q&&!Q.done&&Q.types[Q.i]==='listen'){const it=Q.items[Q.i];say(it.w,it.lang,.9)}}
+function quizHTML(){const n=Q.items.length;
+ if(Q.done){const r=Q.score,st=Q.mode==='st'?(r>=n?3:r>=n-1?2:r>=Math.ceil(n*.6)?1:0):0,s=ST[Q.stId];
+  const nx=s&&s.line.st[s.i+1];
+  return `<div class="res"><h2>${r}/${n} câu đúng</h2>${Q.mode==='st'?`<div class="stars">${stars(st)}</div><p>${st?(nx?`Đã mở ga kế tiếp: <b>${esc(nx.name)}</b>.`:'Bạn đã đi hết tuyến này!'):'Cần ít nhất '+Math.ceil(n*.6)+' câu đúng để được 1 sao. Thử lại nhé!'}</p>`:`<p>Đã ôn ${n} thẻ. Thẻ sai sẽ quay lại hôm nay.</p>`}
+  <div class="row" style="justify-content:center"><button class="btn pri" data-q="again">Làm lại</button>${Q.mode==='st'&&st&&nx?`<button class="btn" data-go="st:${nx.id}">Đến ga ${esc(nx.name)} →</button>`:''}<button class="btn" data-go="home">Về bản đồ</button></div></div>`}
+ const it=Q.items[Q.i],tp=Q.types[Q.i],zh=it.lang==='zh-CN',a=Q.ans;
+ let pr='';
+ if(tp==='mean')pr=`<p class="qk">Nghĩa của từ này là gì?</p><div class="qw ${zh?'zh':''}">${esc(it.w)}</div><div class="ph">${esc(it.ph)}</div>`;
+ else if(tp==='rev')pr=`<p class="qk">Từ nào có nghĩa là:</p><div class="qw sm">${esc(it.vi)}</div>`;
+ else if(tp==='blank')pr=`<p class="qk">Chọn từ điền vào chỗ trống</p><p class="qs ${zh?'zh':''}">${esc(it.ex).replace(/\{.+?\}/,'<mark>_____</mark>')}</p><p class="exvi">${esc(it.exVi)}</p>`;
+ else pr=`<p class="qk">Nghe và chọn từ đúng</p><div><button class="btn pri" data-say="${esc(it.w)}" data-lang="${it.lang}">Phát lại</button></div>`;
+ const ok=a!=null&&Q.opts[Q.i][a]===it;
+ return `<div class="quiz"><div class="qh"><span>Câu ${Q.i+1}/${n}</span>${Q.mode==='st'?`<span class="hearts" aria-label="Còn ${Q.hearts} tim">${'♥'.repeat(Q.hearts)}${'♡'.repeat(3-Q.hearts)}</span>`:''}<span>${Q.score} đúng</span></div><div class="qbar"><i style="width:${(Q.i+(a!=null))/n*100}%"></i></div>${pr}
+ <div class="opts">${Q.opts[Q.i].map((o,j)=>`<button class="opt ${a!=null?(o===it?'right':j===a?'wrong':''):''}" data-q="opt:${j}" ${a!=null?'disabled':''}><b>${j+1}</b><span class="${tp!=='mean'&&zh?'zh':''}">${esc(tp==='mean'?o.vi:o.w)}</span></button>`).join('')}</div>
+ ${a!=null?`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Chính xác!':'Chưa đúng.'}</strong><div><b class="${zh?'zh':''}">${esc(it.w)}</b> ${esc(it.ph)} · ${esc(it.vi)}</div><div class="${zh?'zh':''}">${esc(plain(it.ex))}</div><div class="row"><button class="btn pri" data-q="next">${Q.i+1<n&&!(Q.mode==='st'&&Q.hearts<=0)?'Câu tiếp →':'Xem kết quả'}</button><button class="btn" data-say="${esc(it.w)}" data-lang="${it.lang}">Nghe</button></div></div>`:''}</div>`}
+function quizPane(s){if(Q&&Q.mode==='st'&&Q.stId===s.id)return quizHTML();
+ return `<div class="quiz"><div class="panel"><h2>Vượt ga ${esc(s.name)}</h2><p>8 câu trộn 4 dạng: đoán nghĩa, tìm từ theo nghĩa, điền chỗ trống và nghe chọn từ. Bạn có 3 tim. Đúng 5/8 được 1 sao và mở ga tiếp theo, 7/8 được 2 sao, 8/8 được 3 sao.</p><p class="mut">Kỷ lục hiện tại: ${stars(S.stars[s.id]||0)}</p><div><button class="btn pri" data-q="start">Bắt đầu</button></div></div></div>`}
+function answer(j){if(!Q||Q.done||Q.ans!=null)return;const it=Q.items[Q.i],ok=Q.opts[Q.i][j]===it;Q.ans=j;grade(it.k,ok);
+ if(ok){Q.score++;gain(Q.mode==='st'?10:5)}else if(Q.mode==='st')Q.hearts--;qRender()}
+function qNext(){const n=Q.items.length;Q.i++;Q.ans=null;
+ if(Q.i>=n||(Q.mode==='st'&&Q.hearts<=0)){Q.done=true;if(Q.mode==='st'){const r=Q.score,st=r>=n?3:r>=n-1?2:r>=Math.ceil(n*.6)?1:0;if(st>(S.stars[Q.stId]||0)){S.stars[Q.stId]=st;save()}if(st)gain(20,'vượt ga')}}
+ qRender();qSpeak()}
+function qRender(){const p=$('#pane');if(p)p.innerHTML=quizHTML();const h=$('.sth .stars');if(h&&Q.stId)h.textContent=stars(S.stars[Q.stId]||0)}
+
+/* word families */
+function famCard(f,fk,l,open){const zh=isZh(l),kids=f[3].map(k=>kid(k,zh)),rv=S.rev[fk]||[],cu=S.custom[fk]||[];
+ return `<article class="fam" style="--c:var(${l.c});--fg:${l.fg}"><div class="root"><span>Gốc · ${l.name}</span><b class="${zh?'zh':''}">${esc(f[0])}</b><span>${esc(f[1])} · ${esc(f[2])}</span><button class="btn" data-say="${esc(f[0])}" data-lang="${l.lang}">Nghe gốc</button></div>
+ <div class="kids">${kids.map((k,j)=>open||rv.includes(j)?`<button class="kid" data-say="${esc(k.w)}" data-lang="${l.lang}"><b class="${zh?'zh':''}">${esc(k.w)}</b>${k.py?`<small>${esc(k.py)}</small>`:''}<span>${esc(k.vi)}</span>${k.ex?`<small class="${zh?'zh':''}">${esc(k.ex)}</small>`:''}</button>`:`<button class="kid hid" data-rv="${fk}|${j}">Mở nhánh ${j+1}</button>`).join('')}
+ ${cu.map((k,j)=>`<div class="kid mine"><b class="${zh?'zh':''}">${esc(k[0])}</b><span>${esc(k[1])}</span><small>Nhánh của bạn</small><button class="x" data-del="${fk}|${j}">Xóa</button></div>`).join('')}</div>
+ <form class="addk" data-fk="${fk}"><input name="w" id="w-${fk.replace(':','-')}" aria-label="Từ mới" placeholder="${zh?'Từ mới, vd: 学期':'Từ mới, vd: '+esc(f[0])+(f[0].length<6?' in':'ive')}" required><input name="m" id="m-${fk.replace(':','-')}" aria-label="Nghĩa" placeholder="Nghĩa tiếng Việt" required><button class="btn">Thêm nhánh</button></form></article>`}
+function allKids(s){const zh=isZh(s.line),o=[];s.f.forEach((f,j)=>{f[3].forEach(k=>o.push(kid(k,zh)));(S.custom[s.id+':f'+j]||[]).forEach(c=>o.push({w:c[0],vi:c[1],py:''}))});return o}
+function newFQ(s){const ks=allKids(s),k=ks[Math.floor(Math.random()*ks.length)];FQ={id:s.id,k,opts:shuffle([k,...shuffle(ks.filter(x=>x.w!==k.w&&x.vi!==k.vi)).slice(0,3)]),a:null}}
+function famPane(s){if(!FQ||FQ.id!==s.id)newFQ(s);const zh=isZh(s.line);
+ return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><p class="hint" style="max-width:60ch">Mỗi gốc mọc ra nhiều nhánh. Chạm “Mở nhánh” để khám phá (+3 XP), chạm một nhánh để nghe, rồi tự thêm nhánh mới bạn gặp.</p><button class="btn" data-rvall="${s.id}">Mở tất cả</button></div>
+ <div class="famgrid">${s.f.map((f,j)=>famCard(f,s.id+':f'+j,s.line,false)).join('')}</div>
+ <section class="panel" style="margin-top:22px"><h3>Đố nhanh họ từ</h3><p>Từ nào có nghĩa: <b>${esc(FQ.k.vi)}</b>?</p><div class="opts">${FQ.opts.map((o,j)=>`<button class="opt ${FQ.a!=null?(o===FQ.k?'right':j===FQ.a?'wrong':''):''}" data-fq="${j}" ${FQ.a!=null?'disabled':''}><b>${j+1}</b><span class="${zh?'zh':''}">${esc(o.w)}</span></button>`).join('')}</div>${FQ.a!=null?`<div><button class="btn pri" data-fq="new">Câu khác</button></div>`:''}</section>`}
+
+/* shadowing */
+function shPane(s){const zh=isZh(s.line);
+ return `<div class="panel" style="margin-bottom:16px"><div class="row"><label for="rate"><b>Tốc độ đọc</b></label><select id="rate">${[.6,.75,.9,1].map(r=>`<option value="${r}" ${S.rate==r?'selected':''}>${r}×</option>`).join('')}</select></div>
+ <p class="hint">“Shadow 3 vòng”: máy đọc từng cụm, cụm tô vàng là lượt bạn nói đuổi theo; vòng cuối đọc cả câu. Khung xem này không mở được micro, nên hãy nói thật to rồi tự chấm.</p></div>
+ ${s.sh.map((x,i)=>{const ch=x[0].split(' / '),done=S.shd[s.id+i]===today();return `<article class="sh"><p class="shs ${zh?'zh':''}" id="sh${i}">${ch.map((c,j)=>`<span data-c="${j}">${esc(c)}</span>`).join(' ')}</p>${x[2]?`<p class="py">${esc(x[2].replace(/ \/ /g,' '))}</p>`:''}<p class="exvi">${esc(x[1])}</p>
+ <div class="row"><button class="btn" data-sh="play|${i}">Nghe</button><button class="btn" data-sh="slow|${i}">Nghe chậm</button><button class="btn pri" data-sh="run|${i}">Shadow 3 vòng</button><button class="btn good" data-sh="ok|${i}" ${done?'disabled':''}>${done?'Đã chấm hôm nay':'Mình nói trôi chảy'}</button></div><p class="sst" id="sst${i}" aria-live="polite"></p></article>`}).join('')}`}
+async function runShadow(s,i){const id=++SH,x=s.sh[i],ch=x[0].split(' / '),lang=s.line.lang,r=+S.rate||.9,box=$('#sh'+i),st=$('#sst'+i);if(!box)return;
+ const spans=[...box.querySelectorAll('span')],clr=()=>spans.forEach(e=>e.className=''),alive=()=>id===SH&&document.body.contains(box);
+ for(let round=1;round<=2;round++)for(let j=0;j<ch.length;j++){if(!alive())return;clr();spans[j].className='on';st.textContent=`Vòng ${round}/3 · Nghe cụm ${j+1}`;await sayP(ch[j],lang,r);if(!alive())return;spans[j].className='you';st.textContent=`Vòng ${round}/3 · Đến lượt bạn nói`;await wait(est(ch[j],lang,r)*1.2+500)}
+ if(!alive())return;clr();spans.forEach(e=>e.className='on');st.textContent='Vòng 3/3 · Nghe cả câu';await sayP(ch.join(' '),lang,r);if(!alive())return;spans.forEach(e=>e.className='you');st.textContent='Vòng 3/3 · Nói cả câu';await wait(est(ch.join(' '),lang,r)*1.2+700);if(!alive())return;clr();st.textContent='Xong 3 vòng. Nói được trôi chảy thì bấm “Mình nói trôi chảy”.'}
+
+/* news */
+const nPlain=x=>x.replace(/\[\[(.+?)\|.+?\]\]/g,'$1');
+function newsHTML(s){const n=s.n,zh=isZh(s.line);if(!NO[s.id])NO[s.id]=n.q.map(q=>shuffle(q[1].map((_,j)=>j)));
+ const body=esc(n.x).replace(/\[\[(.+?)\|(.+?)\]\]/g,'<button class="gl" data-gl="$2" data-w="$1">$1</button>');
+ return `<div class="split"><article class="news"><h2 class="${zh?'zh':''}">${esc(n.t)}</h2><p class="mut">${esc(n.tv)}</p><div class="row"><button class="btn" data-say="${esc(nPlain(n.x))}" data-lang="${s.line.lang}">Nghe cả bài</button>${zh?'<button class="btn" data-py="1">Hiện / ẩn pinyin</button>':''}</div>
+ <div class="gloss" id="gloss" aria-live="polite">Chạm vào từ gạch chân để xem nghĩa.</div><p class="nt ${zh?'zh':''}">${body}</p>${zh?`<p class="py" id="npy" hidden>${esc(n.py)}</p>`:''}<p class="note">Bài báo mẫu được biên soạn để luyện đọc, không phải tin thật.</p></article>
+ <section class="nq"><h3>Câu hỏi đọc hiểu</h3>${n.q.map((q,qi)=>{const a=NA[s.id+qi];return `<div class="q"><p><b>${qi+1}. <span class="${zh?'zh':''}">${esc(q[0])}</span></b></p><div class="opts">${NO[s.id][qi].map(j=>`<button class="opt ${a!=null?(j===q[2]?'right':j===a?'wrong':''):''}" data-nq="${qi}|${j}" ${a!=null?'disabled':''}><span class="${zh?'zh':''}">${esc(q[1][j])}</span></button>`).join('')}</div></div>`}).join('')}
+ <p class="hint">${S.news[s.id]?'Bạn đã nhận XP cho bài này.':'Trả lời đúng hết để nhận 15 XP.'}</p></section></div>`}
+
+/* mindmap */
+const PAL=['#e4572e','#2e86ab','#c98a00','#3bb273','#7768ae','#d1495b'];
+function mmHTML(s){const zh=isZh(s.line),g={};s.words.forEach(w=>{const p=w.pos.split('/')[0];(g[p]=g[p]||[]).push({t:w.w,i:w.vi+' · '+w.ph,l:w.lang})});
+ mmData={c:s.name,sub:s.line.name,zh,br:[...Object.keys(g).map(p=>({t:POS[p]||p,it:g[p]})),...s.f.map((f,j)=>({t:'Họ '+f[0],it:[...f[3].map(k=>{const o=kid(k,zh);return{t:o.w,i:o.vi+(o.py?' · '+o.py:''),l:s.line.lang}}),...(S.custom[s.id+':f'+j]||[]).map(c=>({t:c[0],i:c[1],l:s.line.lang}))]}))]};
+ return `<p class="hint">Mindmap tự mọc từ từ vựng và họ từ của ga này, kể cả nhánh bạn tự thêm. Chạm một lá để nghe và xem nghĩa.</p><div class="gloss" id="mminfo" aria-live="polite">${esc(s.name)}: ${s.words.length} từ, ${s.f.length} họ từ.</div><div class="fig mmfig" id="mmfig"><svg id="mm" role="img" aria-label="Sơ đồ tư duy của ga ${esc(s.name)}"></svg></div>`}
+function drawMM(){const s=document.getElementById('mm');if(!s||!mmData.br)return;const W=s.clientWidth;if(!W)return;const two=W>=860,br=mmData.br,RH=30,GAP=12,top=two?0:64;
+ const sides=[[],[]];if(two){let c=[0,0];br.forEach((b,i)=>{const k=c[0]<=c[1]?0:1;sides[k].push(i);c[k]+=b.it.length})}else sides[0]=br.map((_,i)=>i);
+ const hOf=a=>a.reduce((t,i)=>t+br[i].it.length*RH+GAP,0),H=Math.max(hOf(sides[0]),hOf(sides[1]))+30+top,fig=s.parentNode;
+ if(fig.style.height!==H+'px')fig.style.height=H+'px';
+ let o='';const cw=150,cx=two?W/2:W/2,cy=two?H/2:28;
+ sides.forEach((ids,side)=>{if(!ids.length)return;const dir=two&&side===1?-1:1,tot=hOf(ids);let y=top+(H-top-tot)/2+GAP/2;
+  ids.forEach(i=>{const b=br[i],c=PAL[i%PAL.length],h=b.it.length*RH,by=y+h/2,bw=Math.min(118,b.t.length*8+24),bx=two?cx+dir*(cw/2+70):30+bw/2,lx=two?cx+dir*(cw/2+175):Math.min(180,W*.5);
+   o+=two?`<path d="M${cx+dir*cw/2} ${cy} C${cx+dir*(cw/2+40)} ${cy},${bx-dir*(bw/2+30)} ${by},${bx-dir*bw/2} ${by}" fill="none" stroke="${c}" stroke-width="4"/>`:`<path d="M16 50 L16 ${by-12} Q16 ${by} 28 ${by} L${bx-bw/2} ${by}" fill="none" stroke="${c}" stroke-width="4"/>`;
+   b.it.forEach((it,k)=>{const ly=y+k*RH+RH/2;o+=`<path d="M${bx+dir*bw/2} ${by} C${bx+dir*(bw/2+25)} ${by},${lx-dir*25} ${ly},${lx} ${ly}" fill="none" stroke="${c}" stroke-width="2" opacity=".7"/><g class="lf" data-mi="${i}|${k}"><circle cx="${lx}" cy="${ly}" r="5" fill="${c}"/><text x="${lx+dir*10}" y="${ly+5}" text-anchor="${dir>0?'start':'end'}" class="${mmData.zh?'zh':''}">${esc(it.t)}</text></g>`});
+   o+=`<rect x="${bx-bw/2}" y="${by-15}" width="${bw}" height="30" rx="15" fill="${c}"/><text class="bl" x="${bx}" y="${by+5}" text-anchor="middle">${esc(b.t)}</text>`;y+=h+GAP})});
+ o+=two?`<rect x="${cx-cw/2}" y="${cy-34}" width="${cw}" height="68" rx="18" style="fill:var(--ink)"/><text class="cl" x="${cx}" y="${cy-2}" text-anchor="middle">${esc(mmData.c)}</text><text class="cl" x="${cx}" y="${cy+20}" text-anchor="middle" style="font-size:13px;font-weight:600">${esc(mmData.sub)}</text>`
+  :`<rect x="4" y="6" width="${W-8}" height="44" rx="16" style="fill:var(--ink)"/><text class="cl" x="${W/2}" y="34" text-anchor="middle">${esc(mmData.c)} · ${esc(mmData.sub)}</text>`;
+ s.innerHTML=o}
+
+/* review + workshop */
+function reviewHTML(){const due=dueKeys(),cnt=[0,0,0,0,0,0,0];Object.values(S.srs).forEach(e=>cnt[e.b]++);const mx=Math.max(1,...cnt);
+ return navHTML()+`<header class="band"><div class="wrap split"><div><h1>Ôn tập ngắt quãng</h1><p class="mut">Thẻ từ cả ba tuyến gặp nhau ở ga trung tâm. Trả lời đúng: thẻ lên hộp cao hơn và quay lại sau 1, 2, 4, 8, 16, 32 ngày. Sai: về hộp 0, ôn lại ngay hôm nay.</p></div>
+ <div><div class="boxes" aria-label="Số thẻ theo hộp">${cnt.map((c,i)=>`<div><b>${c}</b><i style="height:${c/mx*80}%"></i><span>Hộp ${i}</span></div>`).join('')}</div></div></div></header><main class="band"><div class="wrap" id="pane">${reviewPane(due)}</div></main>`}
+function reviewPane(due){if(Q&&Q.mode==='rv')return quizHTML();const learned=Object.keys(S.srs).filter(k=>WORDS[k]);
+ return `<div class="quiz"><div class="panel">${due.length?`<h2>${due.length} thẻ đến hạn</h2><p>Mỗi lượt tối đa 12 thẻ, trộn đủ dạng câu hỏi.</p><div><button class="btn pri" data-q="rv">Bắt đầu ôn</button></div>`:learned.length?`<h2>Hôm nay đã ôn xong</h2><p>Không còn thẻ đến hạn. Muốn luyện thêm thì ôn ngẫu nhiên 10 từ đã học.</p><div><button class="btn pri" data-q="rvr">Ôn ngẫu nhiên</button></div>`:`<h2>Chưa có thẻ nào</h2><p>Lật flashcard hoặc làm bài luyện tập ở một ga, từ sẽ tự vào hộp ôn tập.</p><div><button class="btn pri" data-go="st:ie1">Vào ga đầu tiên</button></div>`}</div></div>`}
+function shopHTML(){return navHTML()+`<header class="band"><div class="wrap"><h1>Xưởng họ từ</h1><p class="mut" style="max-width:62ch">Mỗi gốc từ là một thân cây: <b>take</b> mọc ra take off, take away…; <b class="zh">学</b> mọc ra 学生, 学习… Tại đây mọi nhánh đều mở sẵn. Gặp từ mới khi đọc hoặc nghe, hãy thêm nó vào đúng gốc để bộ từ của bạn lớn dần.</p><label for="fs" class="hint">Tìm gốc hoặc nhánh</label><br><input type="search" id="fs" placeholder="take, look, 学, 电, employ…" value="${esc(V.q||'')}"></div></header><main class="band"><div class="wrap" id="shopList">${shopList()}</div></main>`}
+function shopList(){const q=(V.q||'').trim().toLowerCase();let out='';
+ L.forEach(l=>{const cards=[];l.st.forEach(s=>s.f.forEach((f,j)=>{const fk=s.id+':f'+j,txt=(f[0]+' '+f[2]+' '+f[3].map(k=>k.join(' ')).join(' ')+' '+(S.custom[fk]||[]).flat().join(' ')).toLowerCase();if(!q||txt.includes(q))cards.push(famCard(f,fk,l,true))}));
+  if(cards.length)out+=`<h2 class="lg" style="--c:var(${l.c})"><i></i>${l.name}</h2><div class="famgrid">${cards.join('')}</div>`});
+ return out||`<p>Không tìm thấy “${esc(q)}”. Thử một gốc khác.</p>`}
+
+/* ---------- ROUTER ---------- */
+function render(scroll){SH++;if(hasTTS)try{speechSynthesis.cancel()}catch(e){}ro.disconnect();const app=$('#app');
+ if(V.v==='st'&&ST[V.id]){app.innerHTML=stHTML(ST[V.id]);pane();const f=$('#pane');if(f)ro.observe(f)}
+ else if(V.v==='review')app.innerHTML=reviewHTML();
+ else if(V.v==='shop')app.innerHTML=shopHTML();
+ else{V={v:'home'};app.innerHTML=homeHTML();ro.observe($('#mapfig'))}
+ if(scroll)window.scrollTo(0,0)}
+function go(t){if(t==='home')V={v:'home'};else if(t==='review'){V={v:'review'};if(Q&&Q.mode!=='rv')Q=null}else if(t==='shop')V={v:'shop',q:''};else if(t.startsWith('st:')){const s=ST[t.slice(3)];if(!s)return;if(!unlocked(s)){toast('Ga đang khóa: cần 1 sao ở ga trước');return}V={v:'st',id:s.id,tab:'card'};FC=null;FQ=null;if(Q&&Q.stId!==s.id)Q=null}render(true)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-say],[data-fc],[data-q],[data-rv],[data-rvall],[data-del],[data-fq],[data-sh],[data-gl],[data-py],[data-nq],[data-st],[data-hub],[data-mi]');if(!t)return;const d=t.dataset;
+ if(d.go){go(d.go);return}
+ if(d.st){go('st:'+d.st);return}
+ if(d.hub){go('review');return}
+ if(d.tab){V.tab=d.tab;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===d.tab));pane();return}
+ const s=ST[V.id];
+ if(d.fc){const n=s.words.length,w=s.words[FC.i];
+  if(d.fc==='flip'){FC.flip=!FC.flip;if(FC.flip&&!S.srs[w.k]){S.srs[w.k]={b:0,d:today()};gain(1,'thẻ mới')}const c=$('.fc');if(c){c.classList.toggle('flip',FC.flip);return}}
+  else if(d.fc==='next'||d.fc==='prev'){FC.i=(FC.i+(d.fc==='next'?1:n-1))%n;FC.flip=false}
+  else{grade(w.k,d.fc==='good');gain(d.fc==='good'?2:1);FC.i=(FC.i+1)%n;FC.flip=false}
+  pane();const c=$('.fc');if(c)c.focus();return}
+ if(d.say){say(d.say,d.lang,S.rate||.9);return}
+ if(d.q){if(d.q==='start'){startQuiz(shuffle(s.words),'st',s.id);qRender()}
+  else if(d.q==='rv'||d.q==='rvr'){const ks=d.q==='rv'?dueKeys():Object.keys(S.srs).filter(k=>WORDS[k]);startQuiz(shuffle(ks).slice(0,d.q==='rv'?12:10).map(k=>WORDS[k]),'rv',null);qRender()}
+  else if(d.q==='next')qNext();
+  else if(d.q==='again'){if(Q.mode==='st'){startQuiz(shuffle(ST[Q.stId].words),'st',Q.stId);qRender()}else{Q=null;render()}}
+  else if(d.q.startsWith('opt:'))answer(+d.q.slice(4));return}
+ if(d.rv){const[fk,j]=d.rv.split('|');const a=S.rev[fk]=S.rev[fk]||[];if(!a.includes(+j)){a.push(+j);gain(3,'mở nhánh')}const st=ST[fk.split(':')[0]],f=st.f[+fk.split(':f')[1]],k=kid(f[3][+j],isZh(st.line));pane();say(k.w,st.line.lang,S.rate||.9);return}
+ if(d.rvall){ST[d.rvall].f.forEach((f,j)=>S.rev[d.rvall+':f'+j]=f[3].map((_,i)=>i));save();pane();return}
+ if(d.del){const[fk,j]=d.del.split('|');(S.custom[fk]||[]).splice(+j,1);save();V.v==='shop'?($('#shopList').innerHTML=shopList()):pane();return}
+ if(d.fq){if(d.fq==='new'){newFQ(s);pane();return}const ok=FQ.opts[+d.fq]===FQ.k;FQ.a=+d.fq;if(ok)gain(5,'họ từ');pane();return}
+ if(d.sh){const[a,i]=d.sh.split('|'),x=s.sh[+i],full=x[0].split(' / ').join(' ');
+  if(a==='play')say(full,s.line.lang,S.rate||.9);else if(a==='slow')say(full,s.line.lang,.6);else if(a==='run')runShadow(s,+i);else if(S.shd[s.id+i]!==today()){S.shd[s.id+i]=today();gain(5,'shadowing');t.disabled=true;t.textContent='Đã chấm hôm nay'}return}
+ if(d.gl){$('#gloss').innerHTML=`<span class="${isZh(s.line)?'zh':''}">${esc(d.w)}</span>: ${esc(d.gl)}`;say(d.w,s.line.lang,S.rate||.9);return}
+ if(d.py){const p=$('#npy');if(p)p.hidden=!p.hidden;return}
+ if(d.nq){const[qi,j]=d.nq.split('|').map(Number);NA[s.id+qi]=j;const all=s.n.q.every((q,k)=>NA[s.id+k]===q[2]);if(all&&!S.news[s.id]){S.news[s.id]=1;gain(15,'đọc báo')}pane();return}
+ if(d.mi){const[i,k]=d.mi.split('|').map(Number),it=mmData.br[i].it[k];$('#mminfo').innerHTML=`<span class="${mmData.zh?'zh':''}">${esc(it.t)}</span>: ${esc(it.i)}`;say(it.t,it.l,S.rate||.9)}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-fk]');if(!f)return;e.preventDefault();const w=f.w.value.trim(),m=f.m.value.trim();if(!w||!m)return;const fk=f.dataset.fk;(S.custom[fk]=S.custom[fk]||[]).push([w,m]);gain(3,'nhánh mới');
+ if(V.v==='shop')$('#shopList').innerHTML=shopList();else pane()});
+document.addEventListener('change',e=>{if(e.target.id==='rate'){S.rate=+e.target.value;save()}});
+document.addEventListener('input',e=>{if(e.target.id==='fs'){V.q=e.target.value;$('#shopList').innerHTML=shopList()}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-st],[data-hub]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(V.v==='st'&&V.tab==='card'&&FC){const b=k=>{const x=$(`[data-fc="${k}"]`);if(x)x.click()};if(e.key===' '&&!e.target.matches('button:not(.fc)')){e.preventDefault();b('flip')}else if(e.key==='ArrowRight')b('next');else if(e.key==='ArrowLeft')b('prev');return}
+ if(Q&&!Q.done&&$('.quiz .opts')){if('1234'.includes(e.key)&&e.key.length===1)answer(+e.key-1);else if(e.key==='Enter'&&Q.ans!=null){e.preventDefault();qNext()}}});
+
+/* ---------- BOOT ---------- */
+function start(d){try{const x=d&&d.S?d.S:JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(def(),x)}catch(e){}
+ if(d&&d.V&&d.V.v)V=d.V;render()}
+try{window.claude?.hot?.snapshot?.(()=>({S,V:{v:V.v,id:V.id,tab:V.tab,q:V.q}}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
