@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề thi thử VSTEP số 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: phòng thi nghiêm túc nhưng thân thiện; sau khi nộp thì như giáo viên chữa bài
+   IDEA: một tập đề thi in, có phiếu trả lời, bút đỏ chấm chữa
+   PICTURE: tập đề với đồng hồ phòng thi dính phía trên; bài đọc in kiểu sách bên cạnh phiếu trả lời
+   COLOUR and TYPE: trắng, mực đen, xanh VSTEP #1f4fd1, xanh lá cho câu đúng, đỏ cho câu sai; Be Vietnam Pro + Source Serif 4 cho bài đọc
+   LAYOUT: dải xanh, tab kỹ năng dính kèm đồng hồ, nội dung tối đa 1140px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#16181d,#eef0f4);--mut:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e3e6ec,#2c313b);--soft:light-dark(#f6f7fa,#191c23);--blue:#1f4fd1;--tint:light-dark(#e9efff,#1a2540);--ok:light-dark(#17703f,#5fd39a);--okb:light-dark(#e6f4ec,#163024);--bad:light-dark(#c62828,#ff8a80);--badb:light-dark(#fdecec,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(24px,3.2vw,32px);line-height:1.1;margin:0 0 6px}h3{font-size:19px;margin:0 0 6px}
+.mut{color:var(--mut)}a{color:inherit}
+.in{max-width:1140px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--blue);color:#fff;padding:clamp(24px,3.5vw,40px) 0 18px}
+.top p{max-width:70ch;opacity:.92;margin:8px 0 0}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.sum a{display:block;text-decoration:none;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 12px;color:#fff}
+.sum b{display:block;font-size:18px}.sum span{font-size:13px;opacity:.9;display:block}
+.bar{position:sticky;top:0;z-index:6;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.bar .in{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.bar a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px;min-height:44px}
+.bar a[aria-current=page]{background:#fff;color:var(--blue)}
+.ctl{position:sticky;top:60px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.ctl .in{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:10px}
+.clk{font:800 26px/1 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;min-width:96px}
+.clk.low{color:var(--bad)}
+.prog{font-size:14px;color:var(--mut)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1.2 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.warn{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.op:focus-within,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e8a900;outline-offset:2px}
+select{font:16px 'Be Vietnam Pro',sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.view{max-width:1140px;margin:0 auto;padding:clamp(22px,3vw,40px) max(4vw,16px) 60px}
+.part{margin:34px 0 4px;padding-top:18px;border-top:3px solid var(--ink)}
+.part:first-of-type{margin-top:10px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.blkh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--blue);background:var(--tint);color:var(--blue);font:700 15px 'Be Vietnam Pro',sans-serif;cursor:pointer}
+.play:disabled{opacity:.5;cursor:default}.play.on{background:var(--blue);color:#fff}
+.qi{border:0;margin:14px 0 0;padding:0}.qi legend{padding:0;font-weight:600;margin-bottom:6px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.op{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px;min-height:44px}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op .lt{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;font-size:12px;font-weight:800}
+.op:has(input:checked){border-color:var(--blue);background:var(--tint)}.op:has(input:checked) .lt{background:var(--blue);border-color:var(--blue);color:#fff}
+.done .op.ok{border-color:var(--ok);background:var(--okb)}.done .op.ok .lt{background:var(--ok);border-color:var(--ok);color:#fff}
+.done .op.bad{border-color:var(--bad);background:var(--badb)}.done .op.bad .lt{background:var(--bad);border-color:var(--bad);color:#fff}
+.done .op{cursor:default}
+.ex{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--ok);background:var(--soft);font-size:14px;border-radius:0 8px 8px 0}
+.ex.w{border-left-color:var(--bad)}
+.tr{margin-top:12px;font-size:15px;background:var(--soft);border-radius:10px;padding:12px 14px}
+.tr p{margin:4px 0}.tr b{color:var(--blue)}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.rp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;margin-top:14px;align-items:start}
+.pass{position:sticky;top:132px;max-height:calc(100vh - 150px);overflow:auto;background:var(--soft);border-radius:14px;padding:18px 22px;font:17px/1.7 'Source Serif 4',Georgia,serif}
+.pass h3{font-family:'Be Vietnam Pro',sans-serif}.pass p{margin:0 0 12px}.pass sup{font:700 11px 'Be Vietnam Pro',sans-serif;color:var(--blue);margin-right:4px}
+.prompt{white-space:pre-line;background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:8px}
+textarea{width:100%;min-height:260px;margin-top:12px;font:16px/1.6 'Source Serif 4',Georgia,serif;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.wc{font-size:14px;font-weight:600;margin-top:6px}.wc.ok{color:var(--ok)}
+.model{white-space:pre-line;font:16px/1.7 'Source Serif 4',Georgia,serif;background:var(--okb);border-radius:12px;padding:16px 20px;margin-top:10px}
+.notes{margin:10px 0 0;padding-left:20px}.notes li{margin:4px 0;font-size:15px}
+.rub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:10px}
+.big{font:800 clamp(40px,7vw,64px)/1 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}
+.spq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}
+.ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--blue);display:inline-grid;place-items:center;cursor:pointer}
+.sample{font-style:italic;color:var(--mut);margin:6px 0 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left}th{font-size:14px;color:var(--mut)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lvl{display:inline-block;font-weight:800;padding:6px 14px;border-radius:99px;background:var(--blue);color:#fff;font-size:20px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px}
+.wrongs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wrongs a{font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--badb);color:var(--bad);text-decoration:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}#toast.on{opacity:1}
+@media(max-width:860px){.rp{grid-template-columns:minmax(0,1fr)}.pass{position:static;max-height:none}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ops,.rub{grid-template-columns:minmax(0,1fr)}.ctl{top:60px}.clk{font-size:22px;min-width:80px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<header class="top"><div class="in">
+ <h1>Đề thi thử VSTEP · Đề số 1</h1>
+ <p>Đề đủ 4 kỹ năng theo định dạng VSTEP.3-5. Bạn làm có bấm giờ; phần Nghe và Đọc được chấm tự động, sau khi nộp sẽ hiện đáp án, giải thích và lời thoại. Phần Viết và Nói có bài mẫu cấp C1 để bạn đối chiếu và tự chấm.</p>
+ <div class="sum" id="sum"></div>
+</div></header>
+<nav class="bar" aria-label="Kỹ năng"><div class="in"><a href="#nghe">Nghe</a><a href="#doc">Đọc</a><a href="#viet">Viết</a><a href="#noi">Nói</a><a href="#ket-qua">Kết quả & đáp án</a></div></nav>
+<div class="ctl" id="ctl"><div class="in" id="ctli"></div></div>
+<main>
+<section class="view" id="v-nghe" hidden></section>
+<section class="view" id="v-doc" hidden></section>
+<section class="view" id="v-viet" hidden></section>
+<section class="view" id="v-noi" hidden></section>
+<section class="view" id="v-ket-qua" hidden></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const L=[
+{p:1,t:"Thông báo tại nhà ga",s:[["N","Attention please. The ten fifteen service to Hai Phong will now depart from platform six instead of platform four, due to maintenance work. Passengers are advised that the train is running approximately ten minutes late. We apologise for any inconvenience."]],
+ q:[["Why has the platform been changed?",["The train is running late.","Maintenance work is being carried out.","Platform four is too crowded.","A new service has been added."],1,"Câu “due to maintenance work” nêu lý do đổi sân ga. Tàu trễ 10 phút là thông tin phụ, không phải lý do đổi sân ga."]]},
+{p:1,t:"Tin nhắn thoại",s:[["M","Hi Linh, it's Mark from the dental clinic. I'm calling to let you know that Doctor Evans is ill tomorrow, so we need to move your appointment. We can offer you Thursday at nine, or Friday afternoon at three. Please ring us back before five today to confirm which you'd prefer."]],
+ q:[["What does Mark ask Linh to do?",["Come to the clinic on Thursday.","See a different dentist tomorrow.","Call the clinic back before 5 p.m. today.","Cancel her appointment."],2,"“Please ring us back before five today”. Thứ Năm và thứ Sáu chỉ là hai lựa chọn được đưa ra, chưa phải việc Linh cần làm."]]},
+{p:1,t:"Thông báo ở bảo tàng",s:[["W","Welcome to the City Museum. Please note that photography is permitted in all galleries except the special exhibition on the second floor. Bags larger than A4 size must be left in the lockers on the ground floor. The lockers require a one-dollar coin, which is returned after use."]],
+ q:[["Where is photography NOT allowed?",["In all galleries.","On the ground floor.","In the special exhibition on the second floor.","Near the lockers."],2,"“permitted in all galleries except the special exhibition on the second floor”: từ “except” là tín hiệu cho đáp án."]]},
+{p:1,t:"Hướng dẫn khóa học trực tuyến",s:[["W","For those of you joining the online course, the deadline for the first assignment has been extended by one week, to the fourteenth of March. However, the reading quiz will still close on the seventh, so please make sure you complete it on time."]],
+ q:[["When is the deadline for the reading quiz?",["7 March","14 March","21 March","It has been extended by one week."],0,"Hạn bài tập lớn được lùi sang 14/3, nhưng sau “However” là thông tin về bài quiz: vẫn đóng vào ngày 7."]]},
+{p:1,t:"Thông báo ở siêu thị",s:[["N","Good afternoon, shoppers. For the next thirty minutes, all fresh bakery items are half price. And don't forget, members of our loyalty club can get an extra ten percent off household goods all week."]],
+ q:[["What discount can loyalty club members get?",["Half price on bakery items for 30 minutes","10% off household goods all week","10% off everything today","A free bakery item"],1,"“members of our loyalty club can get an extra ten percent off household goods all week”. Giảm nửa giá đồ bánh là ưu đãi cho mọi khách hàng."]]},
+{p:1,t:"Dự báo thời tiết",s:[["M","Tomorrow will start cloudy in the north, with heavy rain spreading south by midday. In the afternoon, the rain should clear from the north, although strong winds are expected along the coast until late evening."]],
+ q:[["What will happen in the north in the afternoon?",["Heavy rain will begin.","The rain will clear.","Strong winds will stop.","It will become cloudy."],1,"“In the afternoon, the rain should clear from the north”. Gió mạnh là ở vùng ven biển."]]},
+{p:1,t:"Thông báo trong văn phòng",s:[["W","Hello everyone, just a reminder that the fire alarm test will take place at eleven a.m. on Wednesday. You don't need to leave the building. Actually, sorry, I've just been told that this time it's a full evacuation drill, so please make your way to the car park when the alarm sounds."]],
+ q:[["What should staff do when the alarm sounds?",["Stay at their desks.","Wait for further instructions.","Go to the car park.","Call the fire service."],2,"Bẫy đính chính: “Actually, sorry…” sửa lại thông tin trước đó. Đáp án là thông tin nói sau: đi ra bãi đỗ xe."]]},
+{p:1,t:"Thông báo ở sân bay",s:[["N","Ladies and gentlemen, flight V N two five four to Da Nang is now boarding at gate twelve. Passengers travelling with small children, or those needing assistance, are invited to board first, followed by passengers seated in rows thirty to forty-five."]],
+ q:[["Who will board immediately after families and passengers needing assistance?",["Passengers in rows 1 to 29","Passengers in rows 30 to 45","Business class passengers","All remaining passengers"],1,"“followed by passengers seated in rows thirty to forty-five”."]]},
+{p:2,t:"Hội thoại 1 · Hai sinh viên bàn về dự án nhóm",s:[
+ ["W","Hi Tom, have you had a chance to look at the survey results for our project?"],
+ ["M","Yes, I went through them last night. Honestly, I was a bit surprised. I expected most students to prefer online classes, but only about a third did."],
+ ["W","Really? I thought it would be the other way round. What did the rest say?"],
+ ["M","Around half preferred face-to-face teaching, and the others didn't mind either way. The main reason people gave was that it's easier to ask questions in person."],
+ ["W","That makes sense. So how should we present it? Mr Hall said the presentation should be no longer than fifteen minutes."],
+ ["M","I think a few clear charts would work best. I can make them this weekend if you write the introduction and the conclusion."],
+ ["W","Fine, but I'm away on Saturday for my cousin's wedding, so I'll do it on Sunday. Shall we meet on Monday to rehearse?"],
+ ["M","Monday's difficult. I've got my part-time job in the evening. How about Tuesday morning, before class?"],
+ ["W","Perfect. Let's meet in the library at eight."]],
+ q:[["What surprised Tom about the survey results?",["Most students preferred online classes.","Only about a third of students preferred online classes.","Half the students did not answer.","Students did not want to ask questions."],1,"Tom: “I expected most students to prefer online classes, but only about a third did.”"],
+ ["What was the main reason students gave for preferring face-to-face teaching?",["It is cheaper.","They can meet friends.","It is easier to ask questions.","The internet is unreliable."],2,"“it's easier to ask questions in person”."],
+ ["What will Anna do for the presentation?",["Make the charts","Write the introduction and conclusion","Book the library","Contact Mr Hall"],1,"Tom làm biểu đồ; Anna viết mở đầu và kết luận (“if you write the introduction and the conclusion” → “Fine”)."],
+ ["When will they rehearse?",["Saturday","Sunday","Monday evening","Tuesday morning"],3,"Thứ Hai Tom bận đi làm thêm, nên hẹn “Tuesday morning, before class”."]]},
+{p:2,t:"Hội thoại 2 · Khách phàn nàn ở khách sạn",s:[
+ ["M","Excuse me, I'd like to talk about my room. I booked a room with a sea view, but my window looks straight onto the car park."],
+ ["W","I'm very sorry about that, sir. Let me check your booking. Yes, you're right, it says sea view. Unfortunately, we're fully booked tonight, so I can't move you until tomorrow."],
+ ["M","That's disappointing. I'm only here for three nights, and I chose this hotel specifically for the view."],
+ ["W","I completely understand. What I can do is move you to a sea-view suite tomorrow morning at no extra cost, and tonight we'd like to offer you dinner in our restaurant, on us."],
+ ["M","A suite? Well, that's very generous. But will I have to pack everything myself?"],
+ ["W","Not at all. If you leave your luggage in the room, our staff will move it while you're out. You'll just need to collect the new key from reception after twelve."],
+ ["M","All right, that sounds fair. Thank you for sorting it out so quickly."]],
+ q:[["What is the guest's complaint?",["His room is too small.","His room faces the car park instead of the sea.","The hotel lost his booking.","The restaurant is closed."],1,"“I booked a room with a sea view, but my window looks straight onto the car park.”"],
+ ["Why can't the guest change rooms tonight?",["The hotel is fully booked.","The suite is being cleaned.","Reception is closed.","He has not paid."],0,"“we're fully booked tonight”."],
+ ["What does the hotel offer the guest for tonight?",["A discount on his bill","A free dinner","A free taxi","An extra night"],1,"“tonight we'd like to offer you dinner in our restaurant, on us” (“on us” nghĩa là khách sạn trả tiền)."],
+ ["What does the guest need to do tomorrow?",["Pack his luggage","Pay for the suite","Collect a new key after 12","Move his bags himself"],2,"“You'll just need to collect the new key from reception after twelve.” Hành lý do nhân viên chuyển."]]},
+{p:2,t:"Hội thoại 3 · Đồng nghiệp bàn về làm việc kết hợp",s:[
+ ["W","Have you read the email about the new hybrid working policy?"],
+ ["M","I skimmed it. Three days in the office and two at home, isn't it?"],
+ ["W","That's right. But the part I'm not happy about is that managers will choose which days we come in. I was hoping we could decide for ourselves."],
+ ["M","I see your point, but I suppose they want everyone in the office on the same days. Otherwise, meetings would be impossible."],
+ ["W","Maybe. But my commute takes over an hour each way. If I could choose Monday and Friday at home, it would make a huge difference."],
+ ["M","Why don't you raise it at the staff meeting on Thursday? I'm sure you're not the only one who feels that way."],
+ ["W","You're right. I'd rather say something now than complain about it for the next year. Would you back me up?"],
+ ["M","Of course. Although, to be honest, I actually prefer being in the office. I get far too distracted at home."]],
+ q:[["What does the woman dislike about the new policy?",["Working three days in the office","Managers choosing the office days","Having to attend more meetings","Working from home"],1,"“the part I'm not happy about is that managers will choose which days we come in”."],
+ ["How does the man explain the policy?",["Managers want to save money.","Staff need to be in the office on the same days for meetings.","The office is too small.","Commuting is expensive."],1,"“they want everyone in the office on the same days. Otherwise, meetings would be impossible.”"],
+ ["What will the woman probably do?",["Look for a new job","Talk to her manager privately","Raise the issue at Thursday's staff meeting","Move closer to the office"],2,"Người nam gợi ý “raise it at the staff meeting on Thursday” và người nữ đồng ý (“You're right”)."],
+ ["What is the man's personal preference?",["Working from home","Working in the office","Choosing his own days","Working four days a week"],1,"“I actually prefer being in the office. I get far too distracted at home.”"]]},
+{p:3,t:"Bài giảng 1 · Giấc ngủ và việc học",s:[["M","Good morning. Today I want to look at the relationship between sleep and learning, a topic that has attracted a great deal of research over the last twenty years. Most of you probably know that sleep helps us feel rested. What is less widely understood is that sleep plays an active role in forming memories. During the day, new information is stored temporarily in an area of the brain called the hippocampus. Then, during deep sleep, this information is replayed and gradually transferred to the cortex, where it can be stored for the long term. This is why researchers often describe sleep as the brain's save button. So what happens when students stay up all night before an exam? Studies show that a single night without sleep can reduce our ability to form new memories by around forty percent. In other words, the hours spent studying late at night may be partly wasted, because the brain doesn't get the chance to consolidate what has been learned. Interestingly, short naps can also help. Even a twenty-minute nap after learning seems to improve recall, although longer naps can leave people feeling groggy. My advice, then, is simple. Spread your revision over several days, and protect your sleep, particularly in the week before an exam. Next week, we'll look at how diet affects concentration."]],
+ q:[["What is the main topic of the lecture?",["How to prepare a revision timetable","The role of sleep in learning and memory","The effects of diet on concentration","Why students feel tired"],1,"Câu mở đầu: “the relationship between sleep and learning”. Chế độ ăn là chủ đề của tuần sau."],
+ ["Where is new information stored temporarily?",["In the cortex","In the hippocampus","In long-term memory","During deep sleep"],1,"“stored temporarily in an area of the brain called the hippocampus”."],
+ ["Why do researchers call sleep the brain's “save button”?",["It helps us feel rested.","It transfers information to long-term storage.","It deletes unnecessary memories.","It makes us learn faster during the day."],1,"Câu trước đó: thông tin được “transferred to the cortex, where it can be stored for the long term”."],
+ ["According to the lecturer, what is the effect of one night without sleep?",["Memory formation can fall by about 40%.","Students perform 40% better.","Naps become less effective.","Exam stress doubles."],0,"“reduce our ability to form new memories by around forty percent”."],
+ ["What does the lecturer advise students to do?",["Study late at night before exams","Take long naps every afternoon","Spread revision over several days and protect sleep","Avoid revision in the final week"],2,"“Spread your revision over several days, and protect your sleep”."]]},
+{p:3,t:"Bài nói 2 · Chương trình tái chế của khu dân cư",s:[["W","Thank you all for coming. I'd like to give you an update on the neighbourhood recycling scheme we launched eighteen months ago. When we started, only about twenty percent of household waste in the district was being recycled. Today, that figure has risen to just over fifty percent. So what made the difference? First, we replaced the old system of separate bins for glass, paper and plastic with a single bin for all dry recyclables. Residents told us that sorting was confusing, and many simply gave up. Second, we started collecting food waste every week, which we then turn into compost for local parks. Of course, there have been problems. Some residents have put the wrong items in the recycling bin, especially plastic bags, which jam our sorting machines. We've also had complaints about smells from food bins during the summer. To deal with this, we're going to provide free compostable liners from next month. Looking ahead, our goal is to reach sixty-five percent by the end of next year. To do that, we need your help. In particular, we're looking for volunteers to visit local schools and explain how the scheme works."]],
+ q:[["How long has the recycling scheme been running?",["Six months","One year","Eighteen months","Two years"],2,"“the neighbourhood recycling scheme we launched eighteen months ago”."],
+ ["What percentage of household waste is recycled now?",["About 20%","Just over 50%","65%","Around 40%"],1,"“that figure has risen to just over fifty percent”. 65% là mục tiêu năm sau."],
+ ["Why was the single bin introduced?",["It was cheaper to collect.","Residents found sorting confusing.","The old bins were broken.","It produced better compost."],1,"“Residents told us that sorting was confusing, and many simply gave up.”"],
+ ["What problem do plastic bags cause?",["They smell in summer.","They jam the sorting machines.","They cannot be composted.","They fill the bins too quickly."],1,"“plastic bags, which jam our sorting machines”."],
+ ["What are volunteers needed for?",["Collecting food waste","Delivering compostable liners","Visiting schools to explain the scheme","Working in local parks"],2,"“volunteers to visit local schools and explain how the scheme works”."]]},
+{p:3,t:"Bài nói 3 · Thử nghiệm tuần làm việc 4 ngày",s:[["M","In the past few years, a number of companies around the world have experimented with a four-day working week, in which employees work thirty-two hours instead of forty, with no reduction in pay. I've spent the last two years studying one such trial, involving around sixty small and medium-sized firms, and I'd like to share some of what we found. The headline result is that productivity did not fall. In most firms, output stayed the same, and in some it actually increased slightly. Staff reported lower levels of stress and burnout, and sick days fell noticeably. Perhaps most tellingly, the vast majority of the companies chose to continue with the shorter week after the trial ended. However, I'd urge some caution before we conclude that this model would work everywhere. The firms in our study volunteered to take part, which means they were probably more enthusiastic and better prepared than average. And the results were far more mixed in sectors such as healthcare and retail, where work can't easily be compressed. A nurse can't simply treat patients faster. So what made the successful firms different? In almost every case, they didn't just cut a day. They redesigned how work was done. They shortened meetings, reduced unnecessary emails, and gave teams more control over their schedules. So the real lesson, I'd argue, isn't about the number of days. It's about how much time we waste in a typical working week."]],
+ q:[["What is the talk mainly about?",["How to reduce stress at work","The findings of a four-day working week trial","Problems in the healthcare sector","Why companies cut salaries"],1,"Người nói chia sẻ kết quả nghiên cứu một cuộc thử nghiệm tuần làm 4 ngày."],
+ ["What happened to productivity in most firms?",["It fell sharply.","It stayed the same.","It doubled.","It was not measured."],1,"“In most firms, output stayed the same, and in some it actually increased slightly.”"],
+ ["Which result does the speaker consider the most significant?",["Staff felt less stressed.","Sick days fell.","Most companies kept the shorter week after the trial.","Some firms increased output."],2,"“Perhaps most tellingly, the vast majority of the companies chose to continue…” (“most tellingly” = có sức thuyết phục nhất)."],
+ ["Why does the speaker urge caution?",["The trial was too short.","The firms volunteered, so they may not be typical.","Workers were paid less.","Productivity data was unreliable."],1,"“The firms… volunteered to take part, which means they were probably more enthusiastic and better prepared than average.”"],
+ ["What is the speaker's main conclusion?",["All companies should adopt a four-day week.","Healthcare workers should work faster.","Reducing wasted time matters more than the number of working days.","Four-day weeks only work in large firms."],2,"“the real lesson… isn't about the number of days. It's about how much time we waste…”"]]}];
+
+const R=[
+{t:"Passage 1",h:"A library without books?",x:[
+"When the public library in the small town of Millbrook announced that it would remove almost half of its printed books, many residents were shocked. Letters of complaint appeared in the local newspaper, and one long-time visitor described the plan as “the end of the library as we know it”.",
+"Two years later, however, the library is busier than ever. Visitor numbers have nearly doubled, and the building, which once stood almost empty on weekday afternoons, is now full of people of all ages. So what changed?",
+"The space freed up by removing rarely borrowed books was turned into a number of new areas. There is now a “maker space” with 3D printers and sewing machines, a quiet study room for students, and a café run by volunteers. The library also offers free classes, from basic computer skills for older residents to coding clubs for teenagers.",
+"Librarian Sarah Collins explains that the decision was based on careful research. “We looked at the borrowing records for every book,” she says. “Some had not been taken out for more than ten years. At the same time, people kept asking us for things we simply didn't have room for.” The removed books were not thrown away; most were donated to schools and charities.",
+"Not everyone is convinced. Some regular users say the library has become too noisy, and that it now feels more like a community centre than a place for reading. In response, the library has introduced “silent hours” every morning until 11 a.m.",
+"For Collins, the changes reflect what a modern library should be. “Libraries have always been about giving people access to knowledge,” she says. “Today, that knowledge comes in many forms, not just books.”"],
+ q:[["What is the passage mainly about?",["Why people no longer read printed books","How a library changed and became more popular","A conflict between a librarian and local residents","The history of public libraries"],1,"Bài kể việc thư viện bỏ bớt sách, mở khu mới và trở nên đông khách hơn. A và D quá rộng, C chỉ là một chi tiết."],
+ ["How did many residents first react to the plan?",["They were shocked.","They offered to help.","They donated books.","They did not notice."],0,"Đoạn 1: “many residents were shocked”."],
+ ["The visitor's phrase “the end of the library as we know it” suggests that he believed…",["the library would close","the library would lose its traditional character","the library would move","books would become more expensive"],1,"“as we know it” = như chúng ta vẫn biết, tức là thư viện sẽ mất đi bản chất truyền thống chứ không đóng cửa."],
+ ["According to paragraph 2, how has the number of visitors changed?",["It has fallen slightly.","It has stayed the same.","It has nearly doubled.","It has tripled."],2,"“Visitor numbers have nearly doubled”."],
+ ["Which of the following is NOT mentioned as a new area in the library?",["A maker space","A study room","A café","A cinema"],3,"Đoạn 3 có maker space, study room, café; không có cinema."],
+ ["The word “rarely” in paragraph 3 is closest in meaning to…",["often","seldom","never","recently"],1,"rarely = seldom (hiếm khi)."],
+ ["What was the decision to remove books based on?",["Complaints from users","Borrowing records","Advice from schools","A lack of money"],1,"“We looked at the borrowing records for every book”."],
+ ["What happened to most of the removed books?",["They were sold.","They were thrown away.","They were donated.","They were stored."],2,"“most were donated to schools and charities”."],
+ ["The word “it” in paragraph 5 (“it now feels more like a community centre”) refers to…",["the library","the noise","reading","the community"],0,"Chủ ngữ của cả câu là “the library has become too noisy, and that it now feels…”."],
+ ["What can be inferred about Sarah Collins?",["She regrets the changes.","She believes libraries should provide knowledge in many forms.","She wants to remove all printed books.","She agrees that the library is too noisy."],1,"Câu trích cuối: “that knowledge comes in many forms, not just books”: bà ủng hộ thay đổi nhưng không muốn bỏ hết sách."]]},
+{t:"Passage 2",h:"Why we put things off",x:[
+"Almost everyone has put off an important task at some point, choosing to tidy a desk or scroll through social media instead of starting an essay or a tax return. For a long time, procrastination was seen simply as a problem of poor time management or laziness. Recent research, however, suggests that the real cause is emotional rather than practical.",
+"According to psychologists, people tend to delay tasks that make them feel uncomfortable: tasks that are boring, difficult, or associated with a fear of failure. Putting the task off brings immediate relief from these negative feelings. Unfortunately, the relief is short-lived. As the deadline approaches, stress increases, and the person often ends up feeling guilty as well as anxious.",
+"This explains why traditional advice, such as making detailed schedules, often fails. A procrastinator may know exactly when they ought to work; the difficulty lies in managing the feelings that the task produces. Some researchers therefore recommend a different approach. One technique is to commit to working on the task for just five minutes. Because the commitment is so small, it is easier to begin, and once people have started, they frequently continue for much longer.",
+"Another strategy involves self-compassion. In one well-known study, students who forgave themselves for procrastinating before a first exam procrastinated less before the next one. It seems that being harsh on ourselves simply adds to the negative emotions that caused the delay in the first place.",
+"Finally, experts suggest making tasks less unpleasant or more rewarding: working in a pleasant environment, breaking a large project into smaller steps, or promising yourself a small reward after completing each one. None of these methods is a magic solution, but together they treat procrastination as what it really is: a way of coping with difficult feelings."],
+ q:[["What is the main purpose of the passage?",["To criticise people who procrastinate","To explain the emotional cause of procrastination and suggest strategies","To show that schedules are the best solution","To describe a study about exams"],1,"Đoạn 1 nêu luận điểm (nguyên nhân là cảm xúc), các đoạn 3–5 đưa ra chiến lược."],
+ ["How was procrastination traditionally viewed?",["As an emotional problem","As poor time management or laziness","As a sign of intelligence","As a medical condition"],1,"“seen simply as a problem of poor time management or laziness”."],
+ ["According to paragraph 2, why do people delay tasks?",["To escape uncomfortable feelings","Because they have too much free time","Because deadlines are unclear","To impress other people"],0,"Trì hoãn mang lại “immediate relief from these negative feelings”."],
+ ["The word “short-lived” in paragraph 2 is closest in meaning to…",["brief","strong","healthy","unexpected"],0,"short-lived = kéo dài không lâu = brief."],
+ ["Why do detailed schedules often fail, according to the passage?",["They take too long to make.","The real difficulty is managing feelings, not knowing when to work.","Procrastinators cannot read them.","They are too flexible."],1,"“may know exactly when they ought to work; the difficulty lies in managing the feelings”."],
+ ["What is the purpose of the “five-minute” technique?",["To finish tasks faster","To make it easier to start","To reduce working hours","To avoid difficult tasks"],1,"“Because the commitment is so small, it is easier to begin”."],
+ ["The word “they” in paragraph 3 (“they frequently continue”) refers to…",["researchers","tasks","people who have started","schedules"],2,"“once people have started, they frequently continue”."],
+ ["What did the study on self-compassion find?",["Students who forgave themselves procrastinated less later.","Harsh students got better results.","Self-compassion made students lazier.","Students forgot about their exams."],0,"“students who forgave themselves… procrastinated less before the next one”."],
+ ["Which strategy is NOT suggested in paragraph 5?",["Working in a pleasant environment","Breaking a project into smaller steps","Rewarding yourself","Working late at night"],3,"Đoạn 5 không nhắc đến làm việc khuya."],
+ ["What is the author's attitude towards the strategies described?",["They are useless.","They guarantee success.","They are helpful but not a complete solution.","They only work for students."],2,"“None of these methods is a magic solution, but together they…”: có ích nhưng không phải phép màu."]]},
+{t:"Passage 3",h:"The return of the night train",x:[
+"Not long ago, the overnight sleeper train looked like a relic of the past. Across Europe, operators were closing routes that had run for decades, arguing that cheap flights and high-speed rail had made them unprofitable. Passengers, it seemed, no longer wished to spend ten hours on a train when they could fly the same distance in ninety minutes.",
+"Over the last few years, however, the picture has changed remarkably. New routes have been launched and old ones revived, and several operators report that their trains are regularly sold out weeks in advance. Austria's national railway, which took over a number of routes abandoned by a German operator, is often credited with leading this revival.",
+"The main driver appears to be growing concern about climate change. A seat on a night train produces only a fraction of the carbon emissions of an equivalent flight, and for travellers who want to reduce their environmental impact without giving up international travel, the sleeper offers an attractive compromise. There are practical advantages too. Because trains depart from and arrive in city centres, passengers avoid long journeys to and from airports, as well as lengthy security checks. And by travelling while they sleep, they effectively save the cost of a hotel night.",
+"Yet the revival faces considerable obstacles. Night trains are expensive to operate: carriages with beds carry far fewer passengers than ordinary seats, and they are used only once every twenty-four hours. Operators must also pay fees to use the tracks in each country they pass through, and these charges vary widely. As a result, tickets can cost more than a flight, which inevitably limits demand among price-conscious travellers.",
+"Supporters argue that governments should do more to create a level playing field. Airlines, they point out, pay no tax on aviation fuel in many countries, whereas trains are charged for electricity and track access. Some have proposed reducing track fees for night services or providing public funding for new carriages. Critics respond that subsidising a relatively niche form of travel is not the most efficient way to cut emissions.",
+"Whether the night train becomes a mainstream option or remains a choice for enthusiasts will probably depend on such political decisions. What is clear is that the assumption that sleeper trains belong to history has been firmly challenged."],
+ q:[["What is the passage mainly about?",["The history of European railways","The revival of night trains, its causes and the obstacles it faces","Why flying is cheaper than taking the train","How to book a sleeper train"],1,"Bài nêu sự hồi sinh (đoạn 2), nguyên nhân (đoạn 3), trở ngại (đoạn 4–5) và kết luận (đoạn 6)."],
+ ["According to paragraph 1, why were night train routes closed?",["Passengers complained about comfort.","Cheap flights and high-speed rail made them unprofitable.","The trains were too old.","Governments banned them."],1,"“arguing that cheap flights and high-speed rail had made them unprofitable”."],
+ ["The word “relic” in paragraph 1 is closest in meaning to…",["a valuable treasure","something surviving from the past","a modern invention","a popular trend"],1,"relic of the past = thứ còn sót lại từ quá khứ."],
+ ["Which of the following shows that night trains are becoming popular again?",["Tickets are cheaper than flights.","Trains are often sold out weeks in advance.","Airlines have closed routes.","Track fees have fallen."],1,"“regularly sold out weeks in advance”."],
+ ["According to the passage, what is the main reason for the revival?",["Concern about climate change","Lower ticket prices","Faster trains","Government subsidies"],0,"“The main driver appears to be growing concern about climate change.”"],
+ ["Which practical advantage of night trains is NOT mentioned?",["Stations are in city centres.","Passengers avoid long security checks.","Passengers save the cost of a hotel.","Meals are included in the ticket."],3,"Đoạn 3 không nhắc đến bữa ăn."],
+ ["Why are night trains expensive to operate?",["They use more electricity than flights.","Sleeping carriages carry fewer passengers and run only once a day.","Staff salaries are very high.","They need new tracks."],1,"“carriages with beds carry far fewer passengers… used only once every twenty-four hours”."],
+ ["The word “they” in paragraph 5 (“they point out”) refers to…",["airlines","governments","supporters","critics"],2,"Câu trước: “Supporters argue…”, và “they point out” là lời của chính những người ủng hộ."],
+ ["What do critics think about subsidising night trains?",["It is the best way to reduce emissions.","It is not the most efficient way to cut emissions.","It should be paid for by airlines.","It will make trains too popular."],1,"“not the most efficient way to cut emissions”."],
+ ["What does the author conclude in the final paragraph?",["Night trains will definitely replace flights.","The future of night trains is uncertain, but the idea that they are outdated has been challenged.","Night trains will disappear again.","Politicians are not interested in trains."],1,"Tương lai “will probably depend on such political decisions”, nhưng “the assumption… has been firmly challenged”."]]},
+{t:"Passage 4",h:"In defence of boredom",x:[
+"In an age when a smartphone can fill every spare moment, boredom has become something most of us work hard to avoid. Waiting for a bus, standing in a queue or sitting through a dull meeting, we instinctively reach for a screen. Yet a growing number of psychologists argue that in eliminating boredom, we may be depriving ourselves of something valuable.",
+"Boredom, they suggest, is not merely an unpleasant absence of stimulation but a signal: one that tells us our current activity is failing to engage us and prompts us to look for something more meaningful. Viewed in this light, it serves a function not unlike that of hunger or pain: uncomfortable, certainly, but useful in directing our behaviour. The problem arises when we silence the signal instantly, without ever asking what it might be telling us.",
+"There is also evidence that boredom can foster creativity. In one frequently cited experiment, participants who first completed a deliberately tedious task, copying numbers from a telephone directory, subsequently came up with more inventive uses for everyday objects than those who had not. The researchers proposed that a bored mind, lacking external input, turns inward and begins to wander, making unexpected connections between ideas.",
+"Not all researchers accept this rosy picture. Critics point out that chronic boredom has been linked to a range of negative outcomes, from poor academic performance to risky behaviour, and that the creativity findings come from small laboratory studies whose results have not always been replicated. Boredom, they argue, may be useful in short doses but harmful when it becomes a persistent state, particularly for people who have little control over their circumstances.",
+"Much depends, it seems, on how we respond. Psychologists distinguish between boredom that leads to reflection and boredom that leads to mindless distraction. The former can be productive; the latter tends simply to postpone the feeling, which returns as soon as the distraction ends. The irony of the smartphone is that it offers endless distraction while rarely providing genuine engagement, so that, for many users, it may actually increase the frequency with which they feel bored.",
+"None of this means we should seek out boredom for its own sake. But it may be worth resisting the urge to fill every empty moment. Allowing the mind to drift, at least occasionally, could prove to be one of the simplest ways of thinking more clearly, and more originally."],
+ q:[["What is the main purpose of the passage?",["To argue that smartphones should be banned","To examine whether boredom has any value","To describe an experiment on memory","To explain how to avoid boredom"],1,"Bài xem xét luận điểm “boredom có giá trị”, đưa cả bằng chứng lẫn phản biện, rồi đi đến kết luận cân bằng."],
+ ["According to paragraph 1, what do most people do when they feel bored?",["Start a conversation","Reach for a screen","Read a book","Go for a walk"],1,"“we instinctively reach for a screen”."],
+ ["Why does the author compare boredom to hunger or pain?",["All three are dangerous.","All three are unpleasant but help guide our behaviour.","All three can be cured easily.","All three affect only children."],1,"“uncomfortable, certainly, but useful in directing our behaviour”."],
+ ["The word “tedious” in paragraph 3 is closest in meaning to…",["difficult","dull","dangerous","creative"],1,"tedious = boring, dull; ngữ cảnh: chép số từ danh bạ điện thoại."],
+ ["What did the experiment described in paragraph 3 find?",["Bored participants remembered more numbers.","Bored participants produced more creative ideas.","Participants refused the tedious task.","Creativity decreased after boredom."],1,"“came up with more inventive uses for everyday objects”."],
+ ["Which point do critics make in paragraph 4?",["Boredom is always beneficial.","The creativity findings are based on small studies that have not always been replicated.","Smartphones cause chronic boredom.","Laboratory studies are always reliable."],1,"“come from small laboratory studies whose results have not always been replicated”."],
+ ["The phrase “the former” in paragraph 5 refers to…",["boredom that leads to reflection","boredom that leads to distraction","psychologists","the smartphone"],0,"Trong cặp “reflection… distraction”, “the former” chỉ vế đứng trước là boredom dẫn đến suy ngẫm."],
+ ["What is the “irony” of the smartphone, according to the author?",["It is expensive but popular.","It seems to relieve boredom but may make people feel bored more often.","It improves creativity.","It helps people reflect."],1,"“offers endless distraction while rarely providing genuine engagement… may actually increase the frequency with which they feel bored”."],
+ ["What is the author's overall attitude towards boredom?",["Strongly negative","Cautiously positive","Completely neutral","Enthusiastic about chronic boredom"],1,"Tác giả thấy giá trị của boredom nhưng có điều kiện: “None of this means we should seek out boredom for its own sake.”"],
+ ["What does the author recommend in the final paragraph?",["Seeking out boredom whenever possible","Occasionally resisting the urge to fill every empty moment","Giving up smartphones completely","Avoiding all distractions"],1,"“it may be worth resisting the urge to fill every empty moment… at least occasionally”."]]}];
+
+const WT=[
+{t:"Bài 1 · Thư/email (khoảng 20 phút, ít nhất 120 từ)",p:"You recently attended a three-day English course at a language centre. Write an email to the centre's director. In your email, you should:\n• say what you liked about the course\n• describe a problem you experienced\n• suggest how the course could be improved.\nYou should write at least 120 words. You do not need to include your name or addresses.",min:120,
+ m:"Dear Ms Taylor,\n\nI am writing to share some feedback on the three-day Intensive English course I attended at your centre last week.\n\nFirst of all, I would like to say how much I enjoyed the speaking workshops. The teacher, Mr Hughes, created a relaxed atmosphere, and the role-plays based on real workplace situations were extremely useful.\n\nHowever, I did experience one problem. The classroom on the third floor was far too small for twenty students, and on the second day the air conditioning broke down, which made it difficult to concentrate during the afternoon sessions.\n\nIn future, I would suggest limiting class sizes to around twelve learners, or using the larger hall on the ground floor. It might also be helpful to send participants the course materials in advance, so that we could prepare more effectively.\n\nThank you for taking the time to consider my comments. I look forward to attending another course at your centre.\n\nYours sincerely,\nMinh Anh",
+ n:["Câu đầu nêu ngay mục đích thư: “I am writing to share some feedback on…”.","Mỗi gạch đầu dòng của đề được viết thành một đoạn riêng: điều thích, vấn đề gặp phải, đề xuất.","Giọng văn trang trọng phù hợp khi viết cho giám đốc: không viết tắt, dùng “I would suggest…”, “It might also be helpful…”.","Nhấn mạnh bằng trợ động từ (“I did experience”) và mệnh đề quan hệ (“which made it difficult…”) là các cấu trúc cấp C1.","Kết thư lịch sự, kèm “Yours sincerely” vì đã biết tên người nhận."]},
+{t:"Bài 2 · Bài luận (khoảng 40 phút, ít nhất 250 từ)",p:"Some people believe that universities should focus on providing students with practical skills for the workplace. Others think the main purpose of a university education is to develop knowledge and critical thinking.\nDiscuss both views and give your own opinion.\nYou should write at least 250 words. Use reasons and relevant examples from your own knowledge or experience.",min:250,
+ m:"It is widely acknowledged that a university degree is one of the most important investments a young person can make. However, there is considerable disagreement about what that investment should deliver: practical, job-ready skills or a broader foundation of knowledge and critical thinking. This essay will examine both perspectives before arguing that the two aims are, in fact, complementary.\n\nOn the one hand, those who favour a practical focus point to the realities of today's labour market. Graduates face fierce competition for jobs, and employers frequently complain that new recruits lack basic professional skills such as teamwork, project management and digital literacy. From this perspective, universities that fail to provide such training are letting their students down, particularly when many have taken on substantial debts to fund their studies. Internships, industry-led projects and vocational modules can help bridge the gap between the lecture hall and the workplace.\n\nOn the other hand, advocates of a traditional academic education argue that specific technical skills quickly become outdated. In a world transformed by automation and artificial intelligence, the ability to analyse problems, evaluate evidence and communicate complex ideas is arguably far more durable than knowledge of any particular software. Moreover, universities have a wider social role: they produce informed citizens and generate research that benefits society as a whole, not merely employers.\n\nIn my view, presenting this as a choice between two alternatives is misleading. The most valuable graduates are those who combine deep subject knowledge with the capacity to apply it in real situations. A medical student, for example, needs both a thorough understanding of biology and the practical ability to communicate with patients. Universities should therefore integrate practical experience into academic programmes rather than replacing one with the other.\n\nIn conclusion, while the pressure to produce employable graduates is understandable, it should not come at the expense of critical thinking. A well-designed university education can, and should, achieve both.",
+ n:["Mở bài diễn đạt lại đề bài, nêu hai quan điểm và báo trước ý kiến riêng (“complementary”).","Mỗi đoạn thân bài có một câu chủ đề rõ ràng (“On the one hand…”, “On the other hand…”), sau đó là lý do và ví dụ.","Từ vựng học thuật và collocation: fierce competition, bridge the gap, substantial debts, wider social role.","Cách nói rào đón (“arguably”), danh hóa (“the pressure to produce employable graduates”) và nhượng bộ (“while…”).","Đoạn nêu ý kiến riêng có ví dụ cụ thể (sinh viên y). Kết bài không đưa thêm ý mới."]}];
+
+const SP=[
+{t:"Phần 1 · Tương tác xã hội (3 phút)",prep:0,talk:180,i:"Giám khảo hỏi về 2 chủ đề, mỗi chủ đề 3 câu. Mỗi câu trả lời dài khoảng 20–30 giây.",
+ q:[["Topic 1: Free time","What do you usually do in your free time?","These days I spend most of my free time reading and going for long walks by the lake near my home. After a busy week, I find that being outdoors really helps me switch off. At weekends, I also try to catch up with friends over coffee."],
+ ["","Has the way you spend your free time changed since you were a child?","Yes, quite a lot. As a child, I spent hours playing outside with my neighbours, whereas now a lot of my free time is spent on screens, which I'm not entirely happy about. That's actually why I've started making an effort to go walking more often."],
+ ["","Do you prefer spending free time alone or with other people?","It depends on my mood, to be honest. I need some time alone to recharge, especially after work, but I wouldn't want to spend a whole weekend on my own. I'd say a balance of both suits me best."],
+ ["Topic 2: Your neighbourhood","Can you describe the area where you live?","I live in a fairly busy residential area in the city centre. It's quite crowded, but everything is within walking distance: there's a market, a few small cafés and a park just around the corner."],
+ ["","What do you like most about it?","What I like most is the sense of community. Most of the families have lived there for years, so people know each other and look out for one another, which is quite rare in a big city."],
+ ["","What would you like to change about it?","If I could change one thing, it would be the traffic. During rush hour the streets are completely jammed and the noise can be unbearable. More green spaces and better public transport would make a huge difference."]]},
+{t:"Phần 2 · Thảo luận giải pháp (4 phút, 1 phút chuẩn bị)",prep:60,talk:120,i:"Situation: Your company wants to improve its employees' health. Three options have been suggested: a free gym membership for all staff, a healthier menu in the staff canteen, or flexible working hours. Which option do you think is the best? Explain your choice and why you did not choose the other options.",
+ q:[["Sample answer","",
+ "Well, all three options have their merits, but if I had to choose, I would go for the healthier canteen menu. The main reason is that it would benefit every single employee, every day, without requiring any extra effort. Most of us eat lunch at work five days a week, so even small improvements in diet could make a real difference to our energy levels and long-term health. Secondly, it is relatively cost-effective compared with paying for gym memberships for the whole company. As for the gym membership, while it sounds attractive, I suspect that only people who already exercise would actually use it, so it wouldn't reach the staff who need it most. Flexible working hours are certainly appealing and could reduce stress, but they are more about work-life balance than physical health, and they might be difficult to organise in some departments. So, on balance, I think the canteen menu is the most practical and inclusive choice."]]},
+{t:"Phần 3 · Phát triển chủ đề (5 phút, 1 phút chuẩn bị)",prep:60,talk:180,i:"Topic: Technology has changed the way people learn.\nUse the following ideas and your own ideas: • online courses • access to information • distractions\nFollow-up questions: Will teachers be replaced by artificial intelligence? Should children be allowed to use phones at school?",
+ q:[["Sample answer","",
+ "I'd like to talk about how technology has transformed learning, which I think is one of the biggest changes of the last two decades. First of all, online courses have made education far more accessible. People can now study at their own pace, from anywhere, and often for free. For instance, I took an online data analysis course last year while working full time, which would have been impossible a decade ago. Secondly, there is the sheer amount of information available. Almost any question can be answered in seconds. However, this has a downside: learners now need strong critical thinking skills to judge which sources are reliable. The third point is distraction. The same devices we use for learning are full of notifications and social media, so it is easy to lose focus. Personally, I've found that switching my phone to silent mode doubles the amount I can get done. Finally, I'd add one more idea: technology has made learning more personalised. Apps can now adapt to each learner's level, which helps people progress faster. So overall, I believe technology has made learning more flexible and efficient, but only for those who learn to manage it wisely."],
+ ["Follow-up 1","Will teachers be replaced by artificial intelligence?","I doubt it, at least not completely. AI can certainly explain facts and mark simple exercises, but teachers do much more than that. They motivate students, notice when someone is struggling, and teach social skills. I think AI is more likely to become a tool that teachers use than a replacement."],
+ ["Follow-up 2","Should children be allowed to use phones at school?","I think phones should be allowed, but only under clear rules. During lessons they can be very distracting, so it makes sense to collect them at the start of class. On the other hand, they can be useful for research or in an emergency, so a complete ban seems unrealistic."]]}];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LT='ABCD';
+const SPK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg>';
+let ST={a:{},end:{},done:{},w:['',''],self:{},played:{},once:true,rate:'1'};
+try{const x=JSON.parse(localStorage.getItem('vstep-de1'));if(x)ST=Object.assign(ST,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('vstep-de1',JSON.stringify(ST))}catch(e){}};
+const toastEl=$('#toast');let tt;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2800)};
+
+/* stable option shuffle so answers are not all in one position */
+function prep(list,pre,seed){let n=0;list.forEach(b=>b.q.forEach(q=>{n++;let s=n*9301+seed*49297;const r=()=>(s=(s*233280+49297)%2147483647)/2147483647;const idx=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ q.o=idx.map(i=>q[1][i]);q.k=idx.indexOf(q[2]);q.n=n;q.id=pre+n;q.b=b}));return n}
+const NL=prep(L,'L',107),NR=prep(R,'R',1);
+const allQ=p=>(p==='L'?L:R).flatMap(b=>b.q);
+const correct=p=>allQ(p).filter(q=>+ST.a[q.id]===q.k&&ST.a[q.id]!==undefined).length;
+const answered=p=>allQ(p).filter(q=>ST.a[q.id]!==undefined).length;
+const toTen=(c,t)=>Math.round(c/t*20)/2;
+
+/* speech */
+const PL={tok:0,btn:null};
+const enV=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));const pref=v.filter(x=>/GB|US/i.test(x.lang));return pref.length?pref:v}catch(e){return[]}};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+function vFor(s){const v=enV(),two=v.length>1;if(s==='W')return{v:v[two?1:0]||null,p:two?1:1.3};return{v:v[0]||null,p:1}}
+function speakOne(t,s,cb){let done=false,to;const fin=()=>{if(done)return;done=true;clearTimeout(to);cb()};try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const o=vFor(s);if(o.v)u.voice=o.v;u.pitch=o.p;u.rate=+ST.rate;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);to=setTimeout(fin,t.length*95/+ST.rate+3500)}catch(e){toast('Trình duyệt này không đọc được tiếng Anh');fin()}}
+function setBtn(b,on){if(!b)return;b.classList.toggle('on',on);b.innerHTML=on?'■ Dừng':b.dataset.label}
+function stopAudio(){PL.tok++;try{speechSynthesis.cancel()}catch(e){}const b=PL.btn;PL.btn=null;if(b)setBtn(b,false)}
+function playSeq(lines,btn,onEnd){stopAudio();const tok=PL.tok;PL.btn=btn;setBtn(btn,true);
+ const q=[];lines.forEach(([s,t])=>(t.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g)||[t]).forEach(x=>{x=x.trim();if(x)q.push([s,x])}));
+ let i=0,prev=null;
+ const next=()=>{if(tok!==PL.tok)return;if(i>=q.length){PL.btn=null;setBtn(btn,false);onEnd&&onEnd();return}const [s,t]=q[i++];const gap=prev===null?0:prev!==s?500:180;prev=s;
+  if(!gap)speakOne(t,s,next);else setTimeout(()=>{if(tok===PL.tok)speakOne(t,s,next)},gap)};
+ next()}
+
+/* timers */
+const DUR={nghe:40*60,doc:60*60,viet:60*60};
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function left(sec){if(!ST.end[sec])return DUR[sec];return(ST.end[sec]-Date.now())/1000}
+setInterval(()=>{const v=cur();const el=$('#clk');if(el&&DUR[v]&&ST.end[v]&&!ST.done[v]){const l=left(v);el.textContent=mmss(l);el.classList.toggle('low',l<300);if(l<=0)submit(v,true)}
+ for(const s of Object.keys(DUR))if(s!==v&&ST.end[s]&&!ST.done[s]&&left(s)<=0)submit(s,true)},1000);
+let armed=null;
+function submit(sec,auto){if(ST.done[sec])return;
+ if(!auto&&sec!=='viet'){const p=sec==='nghe'?'L':'R',tot=p==='L'?NL:NR,un=tot-answered(p);if(un>0&&armed!==sec){armed=sec;toast(`Còn ${un} câu chưa làm. Bấm “Nộp bài” lần nữa để nộp.`);setTimeout(()=>{armed=null},4000);return}}
+ armed=null;ST.done[sec]=true;save();stopAudio();if(auto)toast('Hết giờ: bài đã được nộp tự động.');render()}
+
+/* views */
+const VIEWS=['nghe','doc','viet','noi','ket-qua'];
+const cur=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'nghe';
+function drawSum(){const s=[['nghe','Nghe',`${NL} câu · 40 phút`],['doc','Đọc',`${NR} câu · 60 phút`],['viet','Viết','2 bài · 60 phút'],['noi','Nói','3 phần · 12 phút']];
+ $('#sum').innerHTML=s.map(([k,n,d])=>{let st='Chưa làm';if(k==='nghe'||k==='doc'){const p=k==='nghe'?'L':'R';st=ST.done[k]?`Đã nộp · đúng ${correct(p)}/${p==='L'?NL:NR}`:ST.end[k]?'Đang làm':'Chưa làm'}else if(k==='viet')st=ST.done.viet?'Đã nộp':ST.end.viet?'Đang làm':'Chưa làm';else st=ST.self.s!=null?`Tự chấm ${ST.self.s}`:'Chưa làm';return`<a href="#${k}"><b>${n}</b><span>${d}</span><span>${st}</span></a>`}).join('')}
+function drawCtl(v){const c=$('#ctli');
+ if(v==='nghe'||v==='doc'||v==='viet'){const done=ST.done[v],started=!!ST.end[v];const p=v==='nghe'?'L':v==='doc'?'R':null;
+  const prog=p?`Đã làm ${answered(p)}/${p==='L'?NL:NR}`:`${wcount(ST.w[0])} + ${wcount(ST.w[1])} từ`;
+  c.innerHTML=`<span class="clk" id="clk">${done?'Đã nộp':mmss(left(v))}</span><span class="prog" id="prog">${done&&p?`Đúng ${correct(p)}/${p==='L'?NL:NR} · điểm ước tính ${toTen(correct(p),p==='L'?NL:NR)}`:prog}</span>`+
+  (v==='nghe'?`<label class="chk"><input type="checkbox" id="once" ${ST.once?'checked':''} ${done?'disabled':''}>Mỗi bài chỉ nghe 1 lần (như thi thật)</label><label class="chk">Tốc độ <select id="rate"><option value="0.85">Chậm</option><option value="1">Chuẩn</option></select></label>`:'')+
+  `<span class="sp"></span>${done?`<button class="btn" data-redo="${v}">Làm lại phần này</button>`:started?`<button class="btn pri" data-submit="${v}">Nộp bài</button>`:`<button class="btn pri" data-start="${v}">Bắt đầu tính giờ</button>`}`;
+  const r=$('#rate');if(r)r.value=ST.rate}
+ else if(v==='noi')c.innerHTML=`<span class="clk" id="spclk">--:--</span><span class="prog" id="spst">Chọn “Bắt đầu” ở từng phần để chạy đồng hồ chuẩn bị và nói.</span>`;
+ else c.innerHTML=`<span class="prog">Điểm Nghe và Đọc được chấm tự động. Điểm Viết và Nói do bạn tự chấm theo bài mẫu.</span>`}
+
+function qHTML(q,done){const a=ST.a[q.id];return`<fieldset class="qi ${done?'done':''}" id="q-${q.id}"><legend><b>${q.n}.</b> ${esc(q[0])}</legend><div class="ops">${q.o.map((o,i)=>{let cls='';if(done){if(i===q.k)cls='ok';else if(+a===i)cls='bad'}
+ return`<label class="op ${cls}"><input type="radio" name="${q.id}" value="${i}" ${a!==undefined&&+a===i?'checked':''} ${done?'disabled':''}><span class="lt">${LT[i]}</span><span>${esc(o)}</span></label>`}).join('')}</div>
+ ${done?`<p class="ex ${+a===q.k&&a!==undefined?'':'w'}"><b>${a===undefined?'Chưa làm':+a===q.k?'Đúng':'Sai'} · Đáp án ${LT[q.k]}.</b> ${esc(q[3])}</p>`:''}</fieldset>`}
+
+function rNghe(){const done=!!ST.done.nghe,started=!!ST.end.nghe;const PART={1:'Phần 1 · Thông báo, hướng dẫn ngắn (câu 1–8)',2:'Phần 2 · Hội thoại (câu 9–20)',3:'Phần 3 · Bài nói, bài giảng (câu 21–35)'};let lastP=0,h='';
+ h+=`<h2>Phần thi Nghe</h2><p class="mut" style="max-width:72ch">Bấm “Bắt đầu tính giờ”, rồi bấm nút phát ở từng bài. Hãy đọc câu hỏi trước khi nghe. Âm thanh dùng giọng đọc tiếng Anh có sẵn trên máy của bạn. ${started||done?'':'<b>Bạn cần bắt đầu tính giờ trước khi nghe.</b>'}</p>`;
+ L.forEach((b,bi)=>{if(b.p!==lastP){h+=`<div class="part"><h3>${PART[b.p]}</h3></div>`;lastP=b.p}
+  const pl=ST.played[bi],dis=!done&&(!started||(ST.once&&pl));
+  h+=`<div class="blk"><div class="blkh"><b>${esc(b.t)}</b><button class="play" data-play="${bi}" data-label="${pl&&!done?'Đã nghe':'▶ Phát'}" ${dis?'disabled':''}>${pl&&!done?'Đã nghe':'▶ Phát'}</button></div>${b.q.map(q=>qHTML(q,done)).join('')}
+  ${done?`<details class="tr"><summary>Xem lời thoại (transcript)</summary>${b.s.map(([s,t])=>`<p>${s==='N'?'':`<b>${s==='M'?'Man':'Woman'}:</b> `}${esc(t)}</p>`).join('')}</details>`:''}</div>`});
+ $('#v-nghe').innerHTML=h}
+function rDoc(){const done=!!ST.done.doc,started=!!ST.end.doc;let h=`<h2>Phần thi Đọc</h2><p class="mut" style="max-width:72ch">4 bài đọc, 40 câu, 60 phút. Mỗi bài nên làm trong khoảng 15 phút. Trên máy tính, bài đọc nằm bên trái và tự cuộn riêng.</p>`;
+ if(!started&&!done)h+=`<div class="note">Bài đọc sẽ hiện ra khi bạn bấm <b>Bắt đầu tính giờ</b>.</div>`;
+ else R.forEach((b,bi)=>{h+=`<div class="part"><h3>${esc(b.t)} · câu ${b.q[0].n}–${b.q[b.q.length-1].n}</h3></div><div class="rp"><article class="pass"><h3>${esc(b.h)}</h3>${b.x.map((p,i)=>`<p><sup>${i+1}</sup>${esc(p)}</p>`).join('')}</article><div>${b.q.map(q=>qHTML(q,done)).join('')}</div></div>`});
+ $('#v-doc').innerHTML=h}
+const wcount=s=>((s||'').match(/[A-Za-z0-9’'-]+/g)||[]).length;
+const RUB=['Hoàn thành yêu cầu: đủ ý, đúng mục đích và giọng văn','Tổ chức, liên kết: chia đoạn rõ, từ nối đa dạng','Từ vựng: chính xác, có collocation, ít lặp từ','Ngữ pháp: đa dạng cấu trúc, rất ít lỗi'];
+function scoreSel(id,val){let o='<option value="">Chọn</option>';for(let x=0;x<=10;x+=.5)o+=`<option ${val!=null&&+val===x?'selected':''}>${x}</option>`;return`<select id="${id}">${o}</select>`}
+function rViet(){const done=!!ST.done.viet,started=!!ST.end.viet;let h=`<h2>Phần thi Viết</h2><p class="mut" style="max-width:72ch">60 phút cho 2 bài. Bài 1 chiếm 1/3 điểm, bài 2 chiếm 2/3 điểm. Bài làm được tự động lưu trên trình duyệt này. Nộp bài xong sẽ hiện bài mẫu C1 và bảng tự chấm.</p>`;
+ WT.forEach((t,i)=>{const n=wcount(ST.w[i]);h+=`<div class="part"><h3>${esc(t.t)}</h3></div><div class="prompt">${esc(t.p)}</div>
+  <textarea id="w${i}" placeholder="${started||done?'Viết bài của bạn ở đây…':'Bấm “Bắt đầu tính giờ” để mở khung viết.'}" ${started&&!done?'':'readonly'} aria-label="Bài viết ${i+1}">${esc(ST.w[i]||'')}</textarea><div class="wc ${n>=t.min?'ok':''}" id="wc${i}">${n} từ · tối thiểu ${t.min}</div>
+  ${done?`<h3 style="margin-top:18px">Bài mẫu C1</h3><div class="model">${esc(t.m)}</div><h3 style="margin-top:14px">Vì sao bài mẫu đạt C1</h3><ul class="notes">${t.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`});
+ if(done)h+=`<div class="blk" style="margin-top:22px"><h3>Tự chấm bài Viết</h3><p class="mut" style="margin:0">So bài của bạn với bài mẫu theo 4 tiêu chí dưới đây. Tick những tiêu chí bạn đạt ở mức C1, rồi chọn điểm.</p><div class="rub">${RUB.map((r,i)=>`<label class="chk"><input type="checkbox" data-rub="w${i}" ${ST.self['rw'+i]?'checked':''}>${r}</label>`).join('')}</div>
+ <p style="margin:12px 0 0">Gợi ý: đạt 4/4 tiêu chí, đủ số từ, ít lỗi → 8,5–10 · đạt 3/4 → 7–8 · đạt 2/4 → 5,5–6,5.</p><div class="row" style="display:flex;gap:10px;align-items:center;margin-top:10px"><b>Điểm Viết tự chấm:</b> ${scoreSel('selfw',ST.self.w)}</div></div>`;
+ $('#v-viet').innerHTML=h}
+function rNoi(){let h=`<h2>Phần thi Nói</h2><p class="mut" style="max-width:72ch">Tự luyện như thi thật: bấm “Bắt đầu” để chạy đồng hồ, nói to và ghi âm bằng điện thoại. Sau đó mở câu trả lời mẫu để so sánh. Bấm loa để nghe câu hỏi của giám khảo.</p>`;
+ SP.forEach((p,pi)=>{h+=`<div class="part"><h3>${esc(p.t)}</h3></div><div class="blk"><p class="prompt" style="margin-top:0">${esc(p.i)}</p>
+  ${pi===0?p.q.map(q=>`${q[0]?`<p style="margin:14px 0 0"><b>${esc(q[0])}</b></p>`:''}<div class="spq"><button class="ic" data-say="${esc(q[1])}" aria-label="Nghe câu hỏi">${SPK}</button><div><span>${esc(q[1])}</span><details><summary>Câu trả lời mẫu</summary><p class="sample">${esc(q[2])}</p><button class="btn" data-say="${esc(q[2])}">Nghe câu mẫu</button></details></div></div>`).join(''):''}
+  <div class="row" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-sp="${pi}">Bắt đầu ${p.prep?'(chuẩn bị '+p.prep/60+' phút)':''}</button><button class="btn" data-spstop="1">Dừng đồng hồ</button></div>
+  ${pi>0?p.q.map(q=>`<details style="margin-top:10px"><summary>${esc(q[0])}${q[1]?': '+esc(q[1]):''}</summary><p class="sample">${esc(q[2])}</p><button class="btn" data-say="${esc(q[2])}">Nghe câu mẫu</button></details>`).join(''):''}</div>`});
+ h+=`<div class="blk" style="margin-top:22px"><h3>Tự chấm bài Nói</h3><div class="rub">${['Trôi chảy: ít ngập ngừng, nói đủ thời gian','Phát âm và ngữ điệu dễ nghe','Từ vựng đa dạng, có collocation và từ nối','Ngữ pháp chính xác, có câu phức'].map((r,i)=>`<label class="chk"><input type="checkbox" data-rub="s${i}" ${ST.self['rs'+i]?'checked':''}>${r}</label>`).join('')}</div><div class="row" style="display:flex;gap:10px;align-items:center;margin-top:12px"><b>Điểm Nói tự chấm:</b> ${scoreSel('selfs',ST.self.s)}</div></div>`;
+ $('#v-noi').innerHTML=h}
+function rKQ(){const cL=correct('L'),cR=correct('R');const sL=ST.done.nghe?toTen(cL,NL):null,sR=ST.done.doc?toTen(cR,NR):null,sW=ST.self.w!=null&&ST.self.w!==''?+ST.self.w:null,sS=ST.self.s!=null&&ST.self.s!==''?+ST.self.s:null;
+ const all=[sL,sR,sW,sS],have=all.every(x=>x!=null);const avg=have?Math.round(all.reduce((a,b)=>a+b,0)/4*2)/2:null;
+ const lv=avg==null?'':avg>=8.5?'C1 · Bậc 5':avg>=6?'B2 · Bậc 4':avg>=4?'B1 · Bậc 3':'Chưa đạt bậc';
+ const byPart=(p,key)=>{const g={};allQ(p).forEach(q=>{const k=key(q);g[k]=g[k]||[0,0];g[k][1]++;if(ST.a[q.id]!==undefined&&+ST.a[q.id]===q.k)g[k][0]++});return g};
+ const lp=byPart('L',q=>'Nghe phần '+q.b.p),rp=byPart('R',q=>'Đọc · '+q.b.t);
+ const wr=p=>allQ(p).filter(q=>!(ST.a[q.id]!==undefined&&+ST.a[q.id]===q.k));
+ let h=`<h2>Kết quả</h2><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:10px"><div><div class="big">${avg==null?'—':avg.toFixed(1)}</div><span class="mut">Điểm trung bình (thang 10)</span></div>${lv?`<span class="lvl">${lv}</span>`:`<span class="mut">Hoàn thành cả 4 kỹ năng để xem điểm trung bình.</span>`}</div>
+ <table><thead><tr><th>Kỹ năng</th><th>Kết quả</th><th style="text-align:right">Điểm</th></tr></thead><tbody>
+ <tr><td>Nghe</td><td>${ST.done.nghe?`${cL}/${NL} câu đúng`:'Chưa nộp'}</td><td class="n">${sL??'—'}</td></tr>
+ <tr><td>Đọc</td><td>${ST.done.doc?`${cR}/${NR} câu đúng`:'Chưa nộp'}</td><td class="n">${sR??'—'}</td></tr>
+ <tr><td>Viết</td><td>Tự chấm theo bài mẫu</td><td class="n">${sW??'—'}</td></tr>
+ <tr><td>Nói</td><td>Tự chấm theo bài mẫu</td><td class="n">${sS??'—'}</td></tr></tbody></table>
+ <div class="note">Điểm Nghe và Đọc ở đây được quy đổi tuyến tính (số câu đúng ÷ tổng số câu × 10, làm tròn đến 0,5) để ước lượng; bảng quy đổi chính thức có thể khác. Thang bậc: trung bình 4,0–5,5 là B1, 6,0–8,0 là B2, 8,5–10 là C1. Để chắc C1, mỗi kỹ năng nên đạt từ 8,5 trở lên, nghĩa là đúng khoảng 30/35 câu Nghe và 34/40 câu Đọc.</div>`;
+ if(ST.done.nghe||ST.done.doc){h+=`<h3 style="margin-top:26px">Chi tiết theo phần</h3><table><tbody>${Object.entries(Object.assign({},ST.done.nghe?lp:{},ST.done.doc?rp:{})).map(([k,[c,t]])=>`<tr><td>${esc(k)}</td><td class="n">${c}/${t}</td></tr>`).join('')}</tbody></table>`;
+  for(const [p,sec,name] of [['L','nghe','Nghe'],['R','doc','Đọc']])if(ST.done[sec]){const w=wr(p);h+=`<p style="margin:16px 0 0"><b>Câu ${name} sai hoặc bỏ trống (${w.length}):</b></p><div class="wrongs">${w.map(q=>`<a href="#${sec}" data-jump="q-${q.id}">${q.n}</a>`).join('')||'<span class="mut">Không có, xuất sắc!</span>'}</div>`}}
+ h+=`<h3 style="margin-top:26px">Bảng đáp án</h3>${[['L','Nghe',NL,'nghe'],['R','Đọc',NR,'doc']].map(([p,n,t,sec])=>ST.done[sec]?`<p style="margin:10px 0 4px"><b>${n}:</b></p><p style="margin:0;font-variant-numeric:tabular-nums;line-height:1.9">${allQ(p).map(q=>`${q.n}${LT[q.k]}`).join(' · ')}</p>`:`<p class="mut">${n}: nộp bài để xem đáp án.</p>`).join('')}
+ <div class="row" style="display:flex;gap:10px;margin-top:26px"><button class="btn warn" id="reset">Xóa toàn bộ và làm lại đề</button></div>`;
+ $('#v-ket-qua').innerHTML=h}
+function render(){const v=cur();$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.bar a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+ drawSum();drawCtl(v);({nghe:rNghe,doc:rDoc,viet:rViet,noi:rNoi,'ket-qua':rKQ})[v]()}
+window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
+
+/* speaking timer */
+let spT=null;
+function spRun(pi){clearInterval(spT);stopAudio();const p=SP[pi];let phase=p.prep?'prep':'talk',t=p.prep||p.talk;const clk=$('#spclk'),st=$('#spst');
+ const lab=()=>{clk.textContent=mmss(t);st.textContent=`${p.t.split('(')[0].trim()} · ${phase==='prep'?'Đang chuẩn bị: ghi ý chính ra giấy':'Đang nói: nói to và ghi âm lại'}`};lab();
+ spT=setInterval(()=>{t--;if(t<0){if(phase==='prep'){phase='talk';t=p.talk;toast('Hết giờ chuẩn bị. Bắt đầu nói!')}else{clearInterval(spT);clk.textContent='00:00';st.textContent='Hết giờ. Mở câu trả lời mẫu để so sánh.';return}}lab()},1000)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.start){ST.end[t.dataset.start]=Date.now()+DUR[t.dataset.start]*1000;save();render();return}
+ if(t.dataset.submit)return submit(t.dataset.submit,false);
+ if(t.dataset.redo){const v=t.dataset.redo;if(armed!=='redo'+v){armed='redo'+v;toast('Bấm lần nữa để xóa bài làm phần này và làm lại.');setTimeout(()=>{armed=null},4000);return}armed=null;
+  delete ST.end[v];delete ST.done[v];if(v==='nghe'){allQ('L').forEach(q=>delete ST.a[q.id]);ST.played={}}if(v==='doc')allQ('R').forEach(q=>delete ST.a[q.id]);if(v==='viet'){ST.w=['',''];delete ST.self.w}save();render();return}
+ if(t.dataset.play!==undefined){const bi=+t.dataset.play;if(PL.btn===t){stopAudio();if(ST.once&&!ST.done.nghe){ST.played[bi]=true;save();rNghe()}return}
+  playSeq(L[bi].s,t,()=>{if(!ST.done.nghe&&ST.once){ST.played[bi]=true;save();rNghe()}});return}
+ if(t.dataset.say){playSeq([['M',t.dataset.say]],null,null);return}
+ if(t.dataset.sp)return spRun(+t.dataset.sp);
+ if(t.dataset.spstop){clearInterval(spT);stopAudio();return}
+ if(t.dataset.jump){setTimeout(()=>{const el=document.getElementById(t.dataset.jump);if(el)el.scrollIntoView({block:'center'})},60);return}
+ if(t.id==='reset'){if(armed!=='reset'){armed='reset';toast('Bấm lần nữa để xóa toàn bộ bài làm.');setTimeout(()=>{armed=null},4000);return}
+  ST={a:{},end:{},done:{},w:['',''],self:{},played:{},once:true,rate:ST.rate};save();armed=null;location.hash='nghe';render()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.type==='radio'){ST.a[t.name]=+t.value;save();const v=cur(),p=v==='nghe'?'L':'R';const pr=$('#prog');if(pr)pr.textContent=`Đã làm ${answered(p)}/${p==='L'?NL:NR}`;drawSum()}
+ if(t.id==='once'){ST.once=t.checked;save();rNghe()}
+ if(t.id==='rate'){ST.rate=t.value;save()}
+ if(t.dataset.rub){ST.self['r'+t.dataset.rub]=t.checked;save()}
+ if(t.id==='selfw'){ST.self.w=t.value===''?null:+t.value;save();drawSum()}
+ if(t.id==='selfs'){ST.self.s=t.value===''?null:+t.value;save();drawSum()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='w0'||t.id==='w1'){const i=+t.id[1];ST.w[i]=t.value;save();const n=wcount(t.value),el=$('#wc'+i);el.textContent=`${n} từ · tối thiểu ${WT[i].min}`;el.classList.toggle('ok',n>=WT[i].min);const pr=$('#prog');if(pr)pr.textContent=`${wcount(ST.w[0])} + ${wcount(ST.w[1])} từ`}});
+render();
+}
+</script></body></html>

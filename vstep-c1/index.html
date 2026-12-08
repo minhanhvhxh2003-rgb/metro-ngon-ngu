@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn VSTEP C1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sổ tay ôn thi nước rút, gọn, có thể đánh dấu
+   IDEA: tuyến tàu ba ga (Nền tảng → Tăng tốc → Luyện đề) chạy về ngày thi 28/2
+   PICTURE: đường ray trắng trên nền xanh với ba ga lớn, cùng đồng hồ đếm ngược
+   COLOUR and TYPE: xanh dương đậm làm chủ đạo, trắng, mực đen; mỗi nhánh sơ đồ một màu phẳng; Be Vietnam Pro
+   LAYOUT: dải xanh tiêu đề, mục lục dính, các phần một cột tối đa 1100px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#16181d,#eef0f4);--mut:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e3e6ec,#2c313b);--soft:light-dark(#f6f7fa,#191c23);--red:#1f4fd1;--tint:light-dark(#e9efff,#1a2540);--bad:#d22c2c;--badb:light-dark(#fdecec,#3a1a1a);--ok:light-dark(#17703f,#5fd39a);--okb:light-dark(#e6f4ec,#163024);
+--c1:#1f4fd1;--c2:light-dark(#c8102e,#ff7a86);--c3:light-dark(#a86f00,#f0b93a);--c4:light-dark(#2a7d4f,#6fd39b);--c5:light-dark(#6b3f99,#c7a2ef);--c6:light-dark(#0f7c8c,#6fd0dc);--c7:light-dark(#3b3b3b,#cfcfcf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 8px;text-wrap:balance}h3{font-size:19px;margin:0 0 6px}
+.mut{color:var(--mut)}a{color:inherit}
+.in{max-width:1100px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{max-width:1100px;margin:0 auto;padding:clamp(28px,4vw,52px) max(4vw,16px);border-top:1px solid var(--line)}
+.top{background:var(--red);color:#fff;padding:clamp(28px,4vw,48px) 0 0}
+.top p{max-width:62ch;opacity:.92;margin:10px 0 0}
+.toc{position:sticky;top:0;z-index:5;background:var(--red)}
+.toc .in{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.toc a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px;min-height:44px}
+.toc a:hover,.toc a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;padding-bottom:28px}
+.track::before{content:'';position:absolute;left:8%;right:8%;top:38px;height:12px;background:#fff;border-radius:9px}
+.st{position:relative;text-align:center;color:#fff}
+.st .dot{width:88px;height:88px;margin:0 auto;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:17px;line-height:1.1;border:6px solid #fff;box-shadow:inset 0 0 0 4px var(--red);text-align:center}
+.st span{display:block;font-size:14px;opacity:.92}
+.st .n{font-size:clamp(24px,3.4vw,34px);font-weight:800;display:block;line-height:1.1;margin-top:8px;opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1.2 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.ic:focus-visible,input:focus-visible{outline:3px solid #e8a900;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--red);display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.step{font-size:13px;font-weight:800;color:var(--red);margin:0 0 4px}
+.cd{border:2px solid var(--ink);border-radius:16px;padding:clamp(16px,3vw,24px);margin:18px 0 6px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 28px}
+.cd h3{font-size:clamp(19px,2.4vw,24px);margin:2px 0 12px}
+.clock{display:flex;flex-wrap:wrap;gap:8px}.clock div{background:var(--red);color:#fff;border-radius:12px;padding:10px 6px 8px;min-width:76px;text-align:center}
+.clock b{font-size:clamp(30px,5vw,46px);display:block;line-height:1;font-variant-numeric:tabular-nums}.clock span{font-size:12px;font-weight:600}
+.cd label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;margin-bottom:12px}
+.cd input{font:16px 'Be Vietnam Pro',sans-serif;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:240px}
+.wks{grid-column:1/-1;display:grid;gap:3px}
+.wks i{height:18px;border-radius:4px;background:var(--sc);opacity:.22}.wks i.past{opacity:1}.wks i.now{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.wkl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:-12px}.wkl b{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--sc);margin-right:6px}
+.phase{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.phase .lbl{font-weight:800;color:var(--red);font-size:22px;line-height:1.15}.phase .lbl small{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-top:4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 22px;margin:8px 0 10px}
+.kv div{border-top:2px solid var(--ink);padding-top:6px}.kv b{font-size:15px}.kv p{margin:2px 0 0;font-size:15px}
+.ms{margin:8px 0 0;padding-left:20px}.ms li{margin:3px 0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:15px;margin-top:16px}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.day div{background:var(--tint);border-radius:12px;padding:12px}.day b{display:block;font-size:24px;color:var(--red);line-height:1.1;white-space:nowrap}.day span{font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{font-size:14px;color:var(--mut)}
+td.nw{white-space:nowrap}
+.mm{display:grid;grid-template-columns:150px minmax(0,1fr);margin-top:18px;align-items:center}
+.root{background:var(--red);color:#fff;border-radius:16px;padding:18px 14px;text-align:center;font-weight:800;font-size:20px;line-height:1.2}.root small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.brs{list-style:none;margin:0;padding:0 0 0 28px;border-left:3px solid var(--ink);display:grid;gap:12px}
+.brs>li{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:start}
+.brs>li::before{content:'';position:absolute;left:-28px;top:26px;width:28px;border-top:3px solid var(--ink)}
+.bn{border-radius:12px;padding:12px 14px;color:light-dark(#fff,#111318);font-weight:800;line-height:1.2;background:var(--c);min-height:52px}
+.bn small{display:block;font-weight:600;font-size:13px;opacity:.9;margin-top:2px}
+.lvs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 4px 12px;border-left:3px solid var(--c)}
+.lf{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);transition:opacity .2s}
+.lf i{font-style:normal;font-size:11px;font-weight:800;color:light-dark(#fff,#111318);background:var(--c);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+.mm.f1 .lf:not([data-l*="1"]),.mm.f2 .lf:not([data-l*="2"]),.mm.f3 .lf:not([data-l*="3"]){opacity:.18}
+.gbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;width:min(100%,260px)}.meter i{display:block;height:100%;background:var(--red);transition:width .3s}
+.gl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.gi{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.gi.done{background:var(--okb);border-color:transparent}
+.gi input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--ok)}
+.gi .p{font-weight:700}.gi .n{color:var(--mut);font-size:14px}.gi .e{margin-top:4px;font-style:italic}.gi .e small{display:block;color:var(--mut);font-size:14px;font-style:normal}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card ol,.card ul{padding-left:20px;margin:6px 0 0}.card li{margin:4px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.prac{margin-top:14px;border:2px solid var(--ink);border-radius:16px;padding:clamp(16px,3vw,26px)}
+.gq{margin:6px 0 0;padding-left:20px}
+.txt{font-size:17px;line-height:1.75;margin:14px 0;padding:14px 18px;background:var(--soft);border-radius:12px;transition:filter .3s;max-width:75ch}
+.txt.blur{filter:blur(6px);user-select:none}.txt .vi{display:block;color:var(--mut);font-size:15px;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.timer i{display:block;height:100%;background:var(--red);width:100%}
+.q{margin-top:14px}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.opt{min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 15px 'Be Vietnam Pro',sans-serif;text-align:left;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okb);color:var(--ok)}.opt.bad{border-color:var(--bad);background:var(--badb);color:var(--bad)}
+.fb{font-weight:700;min-height:22px;margin-top:6px}
+.qtag{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:var(--tint);border-radius:6px;padding:1px 7px;margin-right:6px}
+.frame{counter-reset:f;list-style:none;padding:0;margin:8px 0 0}.frame li{counter-increment:f;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin:8px 0}
+.frame li::before{content:counter(f);width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.frame em{color:var(--mut);font-size:14px;display:block}
+.w5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.w5 div{background:var(--tint);border-radius:12px;padding:12px}.w5 b{font-size:22px;color:var(--red);display:block;line-height:1.2}.w5 small{display:block;color:var(--mut)}
+.can{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.can label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}.can input{width:20px;height:20px;flex:none;accent-color:var(--ok);margin-top:2px}
+footer{padding:28px max(4vw,16px) 40px;max-width:1100px;margin:0 auto;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.can{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.cd,.mm,.two{grid-template-columns:minmax(0,1fr)}.mm .root{justify-self:start;margin-bottom:14px}.brs>li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.track{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:4px}.track::before{left:44px;right:auto;top:20px;bottom:40px;width:10px;height:auto}.st{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.st .n{margin-top:0}
+.phase{grid-template-columns:minmax(0,1fr);gap:6px}.opts,.can{grid-template-columns:minmax(0,1fr)}.gi{grid-template-columns:24px minmax(0,1fr) auto;gap:10px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.txt,.lf,.meter i{transition:none}}
+</style></head><body>
+<header class="top"><div class="in">
+ <h1>Ôn <span style="white-space:nowrap">VSTEP C1</span> trong 3 tháng</h1>
+ <p>Mục tiêu: điểm trung bình 4 kỹ năng từ 8,5/10 trở lên (bậc 5). Lộ trình từ 01/12/2026 đến ngày thi 28/02/2027, gồm sơ đồ hệ thống kiến thức, ngữ pháp cần ôn, kỹ thuật đọc lướt và đọc quét, khung viết và nói, cùng bộ câu hỏi định hướng.</p>
+ <div class="track" aria-label="Ba chặng ôn tập">
+  <div class="st"><div class="dot">Tháng<br>1</div><div><span class="n">Nền tảng</span><span id="pd0"></span><span>Làm đề chẩn đoán · vá lỗ hổng ngữ pháp</span></div></div>
+  <div class="st"><div class="dot">Tháng<br>2</div><div><span class="n">Tăng tốc</span><span id="pd1"></span><span>Kỹ năng C1 · Viết và Nói mỗi tuần</span></div></div>
+  <div class="st"><div class="dot">Tháng<br>3</div><div><span class="n">Luyện đề</span><span id="pd2"></span><span>Thi thử đủ giờ · sửa lỗi · nước rút</span></div></div>
+ </div></div></header>
+<nav class="toc" aria-label="Mục lục"><div class="in"><a href="#lo-trinh">Lộ trình</a><a href="#de-thi">Cấu trúc đề</a><a href="#so-do">Sơ đồ tư duy</a><a href="#ngu-phap">Ngữ pháp C1</a><a href="#doc-luot">Skimming & Scanning</a><a href="#viet-noi">Khung Viết & Nói</a><a href="#cau-hoi">Câu hỏi định hướng</a></div></nav>
+
+<section class="band" id="lo-trinh" style="border-top:0">
+ <h2>Lộ trình 3 tháng đến 28/02/2027</h2>
+ <p class="mut" style="max-width:68ch">Tính với khoảng 2 giờ học mỗi ngày trong tuần, và một buổi thi thử vào cuối tuần.</p>
+ <div class="cd">
+  <div><p class="step" id="cdW"></p><h3 id="cdT"></h3><div class="clock" id="clock"></div><p class="mut" id="cdS" style="margin:10px 0 0"></p></div>
+  <div><label>Ngày bắt đầu<input type="date" id="d0"></label><label>Ngày thi / hạn chót<input type="date" id="dx"></label><p id="cdX" style="margin:0;font-weight:600"></p></div>
+  <div class="wks" id="wks" aria-label="Các tuần của lộ trình"></div>
+  <div class="wkl"><span style="--sc:var(--c1)"><b></b>Tháng 1 · Nền tảng</span><span style="--sc:var(--c2)"><b></b>Tháng 2 · Tăng tốc</span><span style="--sc:var(--c3)"><b></b>Tháng 3 · Luyện đề</span><span>Ô có viền đậm: tuần hiện tại</span></div>
+ </div>
+ <div id="phases"></div>
+ <h3 style="margin-top:22px">Một ngày học khoảng 2 giờ</h3>
+ <div class="day"><div><b>20′</b><span>Từ vựng: 15 collocation theo chủ đề, ôn bằng flashcard</span></div><div><b>30′</b><span>Nghe hoặc Đọc: một phần đề, rồi chép chính tả hoặc ghi lại cách diễn đạt</span></div><div><b>40′</b><span>Viết (ngày chẵn) hoặc Nói (ngày lẻ), chấm theo tiêu chí</span></div><div><b>20′</b><span>Một điểm ngữ pháp C1 + đặt 3 câu vào chủ đề thi</span></div><div><b>10′</b><span>Sổ lỗi: ghi lỗi sai hôm nay và cách sửa</span></div></div>
+ <div class="note"><b>Lưu ý lịch:</b> Tết Nguyên đán 2027 rơi vào khoảng 6/2/2027, nằm trong tháng luyện đề. Nên dời 1–2 đề thi thử lên trước Tết, và trong tuần Tết giữ tối thiểu 30 phút mỗi ngày (từ vựng + nghe). Hãy kiểm tra lịch thi và hạn nộp hồ sơ ở trường bạn đăng ký, vì mỗi trường tổ chức một lịch riêng.</div>
+</section>
+
+<section class="band" id="de-thi">
+ <h2>Cấu trúc đề VSTEP.3-5</h2>
+ <p style="margin:4px 0 12px"><a class="btn pri" href="../de-vstep-1/">Làm đề thi thử số 1 (có đáp án) →</a></p>
+ <p class="mut" style="max-width:70ch">Một đề chung cho bậc 3, 4 và 5. Mỗi kỹ năng chấm theo thang 10, rồi lấy trung bình làm tròn đến 0,5. Trung bình 4,0 trở lên đạt B1, 6,0 trở lên đạt B2, 8,5 trở lên đạt C1.</p>
+ <div class="scroll"><table><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Cấu trúc</th><th>Chiến thuật C1</th></tr></thead><tbody>
+ <tr><td><b>Nghe</b></td><td class="nw">~40 phút</td><td>35 câu · Phần 1: thông báo, hướng dẫn ngắn (8 câu) · Phần 2: 3 hội thoại × 4 câu · Phần 3: 3 bài nói hoặc bài giảng × 5 câu</td><td>Đọc trước câu hỏi, đoán cách diễn đạt lại; ghi chú bằng ký hiệu ở Phần 3; cảnh giác thông tin bị đính chính</td></tr>
+ <tr><td><b>Đọc</b></td><td class="nw">60 phút</td><td>4 bài đọc · 40 câu trắc nghiệm, độ khó tăng dần</td><td>Khoảng 15 phút mỗi bài; đọc lướt 1–2 phút, rồi đọc quét theo từng câu hỏi; dành nhiều thời gian hơn cho bài 4</td></tr>
+ <tr><td><b>Viết</b></td><td class="nw">60 phút</td><td>Bài 1: thư/email khoảng 120 từ (1/3 điểm) · Bài 2: bài luận từ 250 từ (2/3 điểm)</td><td>Bài 1 làm trong 20 phút, bài 2 trong 40 phút; dành 3–5 phút cuối để soát lỗi</td></tr>
+ <tr><td><b>Nói</b></td><td class="nw">12 phút</td><td>Phần 1: tương tác xã hội · Phần 2: thảo luận giải pháp · Phần 3: phát triển chủ đề</td><td>Trả lời theo khung, có lý do và ví dụ; dùng từ nối và cách nói rào đón (hedging) tự nhiên</td></tr></tbody></table></div>
+</section>
+
+<section class="band" id="so-do">
+ <h2>Sơ đồ tư duy: hệ thống kiến thức VSTEP C1</h2>
+ <p class="mut">7 nhánh kiến thức. Mỗi ý có nhãn tháng nên ôn (1, 2, 3). Chọn một tháng để làm nổi các ý cần tập trung trong tháng đó.</p>
+ <div class="row" id="mmf"><button class="btn" data-f="0" aria-pressed="true">Tất cả</button><button class="btn" data-f="1" aria-pressed="false">Tháng 1</button><button class="btn" data-f="2" aria-pressed="false">Tháng 2</button><button class="btn" data-f="3" aria-pressed="false">Tháng 3</button></div>
+ <div class="mm" id="mm"><div class="root">VSTEP<small>Mục tiêu C1 · 8,5+</small></div><ul class="brs" id="brs"></ul></div>
+</section>
+
+<section class="band" id="ngu-phap">
+ <h2>Ngữ pháp C1 cần ôn</h2>
+ <p class="mut" style="max-width:70ch">30 điểm chia theo 3 tháng, mỗi điểm kèm một câu mẫu dùng được ngay trong bài Viết hoặc Nói. Ôn xong điểm nào thì tick vào ô đó. Cách ôn: đọc công thức, nghe câu mẫu, rồi tự viết 3 câu về các chủ đề thi (giáo dục, công nghệ, môi trường…).</p>
+ <div class="gbar"><div class="row" id="gtab" style="margin:0"><button class="btn" data-g="1" aria-pressed="true">Tháng 1 · Nền tảng</button><button class="btn" data-g="2" aria-pressed="false">Tháng 2 · Nâng cao</button><button class="btn" data-g="3" aria-pressed="false">Tháng 3 · Học thuật</button></div>
+ <div><div class="meter"><i id="gbar"></i></div><p class="mut" id="gcount" style="margin:4px 0 0;font-size:14px"></p></div></div>
+ <ul class="gl" id="gl"></ul>
+</section>
+
+<section class="band" id="doc-luot">
+ <h2>Skimming & Scanning cho bài Đọc và Nghe</h2>
+ <div class="two">
+  <div class="card"><h3>Skimming — đọc lướt lấy ý chính (1–2 phút/bài)</h3><ol><li>Đọc tiêu đề, câu đầu mỗi đoạn và đoạn cuối.</li><li>Tìm danh từ lặp lại: đó là chủ đề.</li><li>Ý chính thường đứng sau <i>however, yet, in fact, what seems clear</i>.</li><li>Ghi 2–3 chữ bên lề cho mỗi đoạn để lập “bản đồ” bài.</li><li>Bỏ qua từ lạ, đừng dừng lại.</li></ol></div>
+  <div class="card"><h3>Scanning — đọc quét tìm thông tin</h3><ol><li>Đọc câu hỏi trước, gạch chân từ khóa.</li><li>Dự đoán cách bài viết diễn đạt lại (paraphrase) từ khóa đó.</li><li>Dùng bản đồ đoạn để biết cần nhảy tới đâu.</li><li>Đọc kỹ câu chứa từ khóa và câu ngay trước, ngay sau.</li><li>Loại đáp án “đúng nhưng không trả lời câu hỏi” và đáp án nói quá (<i>always, all, never</i>).</li></ol></div>
+ </div>
+ <div class="scroll"><table><thead><tr><th>Dạng câu hỏi</th><th>Nhận diện</th><th>Cách làm</th></tr></thead><tbody>
+ <tr><td><b>Main idea</b></td><td>main idea, mainly about, best title</td><td>Đọc lướt; chọn ý bao trùm cả bài, không chọn chi tiết của một đoạn</td></tr>
+ <tr><td><b>Detail</b></td><td>According to the passage…</td><td>Đọc quét theo từ khóa và từ đồng nghĩa</td></tr>
+ <tr><td><b>Vocabulary</b></td><td>The word “X” is closest in meaning to…</td><td>Thay từng đáp án vào câu xem nghĩa có hợp không; dựa vào ngữ cảnh</td></tr>
+ <tr><td><b>Reference</b></td><td>“it / they / this” refers to…</td><td>Tìm danh từ đứng trước gần nhất mà hợp nghĩa và số ít/số nhiều</td></tr>
+ <tr><td><b>Inference</b></td><td>It can be inferred / implied…</td><td>Đáp án không được viết thẳng trong bài nhưng phải có bằng chứng trong bài</td></tr>
+ <tr><td><b>Purpose / Attitude</b></td><td>Why does the author mention…? The author’s attitude…</td><td>Tìm từ thể hiện thái độ: <i>arguably, paradoxically, remains open to question</i></td></tr>
+ <tr><td><b>NOT / EXCEPT</b></td><td>…is NOT mentioned</td><td>Đối chiếu lần lượt từng đáp án với bài, gạch bỏ đáp án có xuất hiện</td></tr></tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>Từ tín hiệu</th><th>Ví dụ</th><th>Gợi ý</th></tr></thead><tbody>
+ <tr><td>Đối lập</td><td><i>however, yet, whereas, nevertheless, although</i></td><td>Ý quan trọng thường ở vế sau</td></tr>
+ <tr><td>Nguyên nhân – kết quả</td><td><i>because of, stem from, lead to, as a result</i></td><td>Câu hỏi “why” nằm quanh đây</td></tr>
+ <tr><td>Ví dụ</td><td><i>for instance, such as, a case in point</i></td><td>Thường là câu hỏi mục đích (“why does the author mention…”)</td></tr>
+ <tr><td>Thái độ</td><td><i>surprisingly, arguably, paradoxically, it remains unclear</i></td><td>Dùng cho câu hỏi thái độ và suy luận</td></tr>
+ <tr><td>Kết luận</td><td><i>overall, in short, what seems clear is</i></td><td>Đây là chỗ tìm ý chính</td></tr></tbody></table></div>
+ <div class="note"><b>Áp dụng cho bài Nghe:</b> trong 1–2 phút trước mỗi phần, đọc lướt câu hỏi và đáp án, gạch chân chỗ khác nhau giữa các đáp án (số, thái độ, lý do). Khi nghe, chỉ quét đúng thông tin đó. Cảnh giác các cụm đính chính như <i>actually, sorry, I mean, on second thought</i>: đáp án thường là thông tin nói sau cụm này.</div>
+ <h3 style="margin-top:28px">Luyện tập 3 bài đọc</h3>
+ <div class="tabs" id="ptab"><button class="btn" data-p="0" aria-pressed="true">Bài 1 · B2</button><button class="btn" data-p="1" aria-pressed="false">Bài 2 · C1</button><button class="btn" data-p="2" aria-pressed="false">Bài 3 · C1</button></div>
+ <div class="prac" id="prac"></div>
+</section>
+
+<section class="band" id="viet-noi">
+ <h2>Khung Viết & Nói</h2>
+ <div class="two">
+  <div class="card"><h3>Viết bài 1 · Thư/email ~120 từ (20 phút)</h3><ol class="frame"><li><span><b>Chào</b> <em>Dear Mr Smith, / Hi Tom,</em></span></li><li><span><b>Mục đích thư</b> trong 1 câu <em>I am writing to enquire about… / I’m writing to let you know…</em></span></li><li><span><b>Ý 1, 2, 3</b>: trả lời đủ cả 3 gạch đầu dòng của đề, mỗi ý 1–2 câu</span></li><li><span><b>Kết thư + hành động mong muốn</b> <em>I look forward to hearing from you. / Let me know what you think!</em></span></li><li><span><b>Ký tên</b> <em>Yours sincerely, / Best wishes,</em></span></li></ol></div>
+  <div class="card"><h3>Viết bài 2 · Bài luận ≥250 từ (40 phút)</h3><ol class="frame"><li><span><b>Mở bài</b> (2–3 câu): diễn đạt lại đề + nêu quan điểm <em>It is often argued that… In my view, …</em></span></li><li><span><b>Thân bài 1</b>: luận điểm + giải thích + ví dụ cụ thể</span></li><li><span><b>Thân bài 2</b>: luận điểm thứ hai, hoặc nêu ý kiến trái chiều rồi phản bác <em>Admittedly, … However, …</em></span></li><li><span><b>Kết bài</b>: tóm tắt + khẳng định lại quan điểm <em>On balance, …</em></span></li></ol><p class="mut" style="font-size:14px;margin:8px 0 0">Các dạng đề hay gặp: nêu ý kiến · thảo luận hai quan điểm · vấn đề – giải pháp · ưu và nhược điểm.</p></div>
+  <div class="card"><h3>Nói phần 1 · Tương tác xã hội</h3><p style="margin:0">Khung <b>A-R-E</b>: <b>A</b>nswer (trả lời thẳng) → <b>R</b>eason (lý do) → <b>E</b>xample (ví dụ từ trải nghiệm của bạn). Mỗi câu trả lời dài 3–4 câu, khoảng 20–30 giây.</p></div>
+  <div class="card"><h3>Nói phần 2 · Thảo luận giải pháp</h3><ol class="frame"><li><span>Nêu tình huống và tiêu chí chọn <em>The key factors here are cost, time and effectiveness.</em></span></li><li><span>Chọn một phương án, kèm 2 lý do</span></li><li><span>Giải thích vì sao không chọn 2 phương án còn lại <em>While X is…, it would…</em></span></li></ol></div>
+  <div class="card" style="grid-column:1/-1"><h3>Nói phần 3 · Phát triển chủ đề</h3><p style="margin:0">Đề cho một chủ đề và 3 ý gợi ý dạng sơ đồ. Với mỗi ý, triển khai bằng 3 câu hỏi: <b>Why?</b> (vì sao) → <b>Example?</b> (ví dụ) → <b>So what?</b> (hệ quả). Có thể thêm một ý của riêng bạn để thể hiện trình độ C1. Sau đó giám khảo hỏi thêm: trả lời bằng cách nêu quan điểm, rồi xét cả hai mặt của vấn đề.</p></div>
+ </div>
+</section>
+
+<section class="band" id="cau-hoi">
+ <h2>Câu hỏi định hướng (guiding questions)</h2>
+ <p class="mut" style="max-width:70ch">Tự đặt câu hỏi trước, trong và sau khi làm bài giúp bạn biết cần chú ý vào đâu. Dùng bộ câu hỏi này cho mọi bài đọc, bài nghe, đề viết và đề nói.</p>
+ <h3 style="margin-top:18px">Trong khi đọc hoặc nghe: 6 câu hỏi vàng</h3>
+ <div class="w5"><div><b>Who?</b>Ai nói, ai viết, ai bị ảnh hưởng?<small>Người nói hoặc nhân vật</small></div><div><b>What?</b>Vấn đề chính là gì?<small>Ý chính</small></div><div><b>Why?</b>Vì sao, do đâu?<small>Nguyên nhân, mục đích</small></div><div><b>How?</b>Bằng cách nào, diễn biến ra sao?<small>Quá trình, giải pháp</small></div><div><b>So what?</b>Điều đó dẫn tới hệ quả gì?<small>Ý nghĩa, suy luận (C1)</small></div><div><b>Attitude?</b>Tác giả ủng hộ, phản đối hay trung lập?<small>Thái độ, giọng điệu</small></div></div>
+ <div class="two" style="margin-top:22px">
+  <div class="card"><h3>Trước khi đọc hoặc nghe</h3><ul><li>Tiêu đề và câu hỏi gợi ý chủ đề gì? Mình biết gì về chủ đề này?</li><li>Câu hỏi thuộc dạng nào (ý chính, chi tiết, suy luận, thái độ)?</li><li>Từ khóa có thể được diễn đạt lại bằng từ nào?</li></ul><h3 style="margin-top:16px">Sau khi đọc hoặc nghe</h3><ul><li>Tóm tắt bài bằng 1 câu tiếng Anh.</li><li>Mình sai vì đâu: không biết từ, bị bẫy diễn đạt lại, hay hết giờ?</li><li>Có 5 collocation nào đáng học? Thêm chúng vào flashcard.</li></ul></div>
+  <div class="card"><h3>Khi phân tích đề Viết</h3><ul><li>Người nhận là ai? Nên viết trang trọng hay thân mật?</li><li>Mục đích của thư là gì (phàn nàn, đề nghị, khuyên, xin việc…)? Đã trả lời đủ 3 ý chưa?</li><li>Bài luận thuộc dạng nào? Quan điểm của mình là gì?</li><li>Có 2 luận điểm, mỗi luận điểm kèm ví dụ cụ thể chưa? Đã có ý kiến trái chiều và câu phản bác chưa?</li></ul><h3 style="margin-top:16px">Khi chuẩn bị Nói</h3><ul><li>Câu trả lời đã có lý do và ví dụ chưa?</li><li>Tiêu chí chọn giải pháp là gì?</li><li>Ý đó dẫn tới hệ quả gì? Có thể so sánh với gì?</li></ul></div>
+ </div>
+ <h3 style="margin-top:26px">Tự kiểm tra năng lực C1</h3>
+ <p class="mut">Tick khi bạn làm được trong điều kiện thi thật. Tick gần hết các ô là đã sẵn sàng.</p>
+ <div class="can" id="can"></div>
+</section>
+<footer>Cấu trúc đề và thang điểm lấy theo định dạng VSTEP.3-5 do các đơn vị tổ chức thi công bố. Các bài đọc luyện tập được viết riêng cho trang này. Mọi đánh dấu và ngày đã nhập chỉ lưu trong trình duyệt bạn đang dùng.</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ST={g:{},c:{}};try{const x=JSON.parse(localStorage.getItem('vstepc1'));if(x)ST=Object.assign(ST,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('vstepc1',JSON.stringify(ST))}catch(e){}};
+let ev=null;const pv=()=>{try{const v=speechSynthesis.getVoices();ev=v.find(x=>/en[-_](GB|US)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(ev)u.voice=ev;u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg>';
+
+/* ---------- dates & countdown ---------- */
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+const S0=()=>parseD(ST.d0)||new Date(2026,11,1);
+const DL=()=>{const d=parseD(ST.dx)||new Date(2027,1,28);return d>S0()?d:addD(S0(),7)};
+function plan(){const s=S0(),e=DL();const tw=Math.max(3,Math.ceil((e-s)/(7*864e5)));const a=Math.max(1,Math.round(tw*.31)),b=Math.max(a+1,Math.round(tw*.69));
+ const r=[[1,a],[a+1,b],[b+1,tw]];return{tw,r,start:i=>addD(s,(r[i][0]-1)*7),end:i=>i===2?e:addD(s,r[i][1]*7)}}
+const PH=[
+{l:'Tháng 1 · Nền tảng',goal:'Biết chính xác điểm yếu và vá lỗ hổng ngữ pháp, từ vựng; nắm chắc định dạng từng phần thi.',k:[['Chẩn đoán','Tuần đầu làm 1 đề đủ 4 kỹ năng, bấm giờ thật. Ghi điểm từng kỹ năng để chọn kỹ năng cần ưu tiên.'],['Ngữ pháp và từ','10 điểm ngữ pháp nền tảng; từ vựng học thuật (Academic Word List) và từ nối diễn ngôn.'],['Nghe và Đọc','Kỹ thuật đọc câu hỏi trước; luyện dạng ý chính, chi tiết, quy chiếu. Nghe Phần 1–2 mỗi ngày.'],['Viết và Nói','6 thư (trang trọng và thân mật) + 4 bài luận; Nói Phần 1 theo khung A-R-E, ghi âm lại.']],m:['Có điểm chẩn đoán cho cả 4 kỹ năng.','Viết thư trong 20 phút mà không sót ý nào của đề.','Tick xong 10 điểm ngữ pháp của tháng 1.']},
+{l:'Tháng 2 · Tăng tốc',goal:'Đưa từng kỹ năng lên mức 8,0 trở lên: suy luận khi đọc, ghi chú khi nghe bài giảng, diễn đạt chuẩn C1.',k:[['Ngữ pháp','Đảo ngữ, câu chẻ, mệnh đề phân từ, giả định cách: dùng ít nhất 3 cấu trúc này trong mỗi bài viết.'],['Từ vựng','Collocation theo 8 chủ đề: giáo dục, công nghệ, môi trường, sức khỏe, công việc, xã hội, văn hóa, du lịch.'],['Nghe và Đọc','Nghe Phần 3 (bài giảng) và ghi chú bằng ký hiệu; đọc bài cấp C1, luyện câu hỏi suy luận và thái độ.'],['Viết và Nói','2 bài luận mỗi tuần, tự chấm theo tiêu chí; Nói Phần 2–3 ghi âm và nghe lại.']],m:['Thi thử đề 2 và đề 3: mỗi kỹ năng đạt từ 8,0 trở lên.','Đọc 1 bài C1 trong 15 phút, đúng từ 8/10 câu.','Có sẵn ngân hàng ý tưởng cho 8 chủ đề.']},
+{l:'Tháng 3 · Luyện đề',goal:'Ổn định trên 8,5: thi thử đủ giờ, sửa lỗi lặp lại, giữ phong độ đến ngày thi.',k:[['Thi thử','2 đề đủ giờ mỗi tuần, làm vào khung giờ giống giờ thi thật.'],['Sửa lỗi','Sau mỗi đề, ghi lỗi vào sổ theo loại: từ, ngữ pháp, bẫy, thời gian. Mỗi ngày đọc lại sổ lỗi.'],['Viết và Nói','Viết lại bài luận điểm thấp nhất; luyện Nói đủ 12 phút bấm giờ.'],['Tuần cuối','Giảm cường độ, ôn sổ lỗi và câu mẫu, ngủ đủ giấc, kiểm tra giấy tờ và địa điểm thi.']],m:['3 đề liên tiếp đạt trung bình từ 8,5 trở lên.','Không còn lỗi nào lặp lại quá 2 lần trong sổ lỗi.','Làm bài Đọc xong trước giờ, còn dư từ 5 phút.']}];
+let target=null;
+function cdDraw(){const P=plan(),now=new Date(),s=S0(),e=DL(),wk=Math.floor((now-s)/(7*864e5))+1;
+ for(let i=0;i<3;i++)$('#pd'+i).textContent=`${fmt(P.start(i))} – ${fmt(addD(P.end(i),-1))}`;
+ if(now<s){target=s;$('#cdW').textContent='Chưa bắt đầu';$('#cdT').textContent='Còn bao lâu đến ngày bắt đầu ôn';$('#cdS').textContent=`Bắt đầu: ${fmt(s)}`}
+ else if(now>=e){target=null;$('#cdW').textContent='Đã đến ngày thi';$('#cdT').textContent=now<addD(e,1)?'Hôm nay là ngày thi. Chúc bạn đạt C1!':'Lộ trình đã kết thúc.';$('#cdS').textContent=''}
+ else{target=e;const cur=[0,1,2].find(i=>now<P.end(i));$('#cdW').textContent=`Tuần ${wk}/${P.tw} · ${PH[cur].l} (hết chặng ngày ${fmt(addD(P.end(cur),-1))})`;
+  $('#cdT').textContent=`Thời gian còn lại đến ngày thi ${fmt(e)}`;$('#cdS').textContent=`Sau tuần này còn ${Math.max(0,P.tw-wk)} tuần ôn. Ngày cuối cùng để ôn: ${fmt(addD(e,-1))}.`}
+ $('#wks').style.gridTemplateColumns=`repeat(${P.tw},minmax(0,1fr))`;
+ $('#wks').innerHTML=Array.from({length:P.tw},(_,i)=>{const w=i+1,ph=P.r.findIndex(x=>w<=x[1]);return`<i style="--sc:var(--c${ph+1})" class="${w<wk?'past':w===wk?'now':''}" title="Tuần ${w}: từ ${fmt(addD(s,i*7))}"></i>`}).join('');
+ $('#cdX').textContent=`Lộ trình gồm ${P.tw} tuần, chia 3 chặng.`;
+ $('#phases').innerHTML=PH.map((p,i)=>`<div class="phase"><div class="lbl">${esc(p.l)}<small>Tuần ${P.r[i][0]}–${P.r[i][1]}<br>${fmt(P.start(i))} – ${fmt(addD(P.end(i),-1))}</small></div><div><p style="margin:0"><b>Mục tiêu:</b> ${esc(p.goal)}</p><div class="kv">${p.k.map(k=>`<div><b>${esc(k[0])}</b><p>${esc(k[1])}</p></div>`).join('')}</div><b>Mốc hoàn thành:</b><ul class="ms">${p.m.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div></div>`).join('');
+ tick()}
+function tick(){const el=$('#clock');if(!target){el.innerHTML='';return}let ms=Math.max(0,target-new Date());if(ms===0)return cdDraw();
+ const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1000);const p=n=>String(n).padStart(2,'0');
+ el.innerHTML=`<div><b>${d}</b><span>ngày</span></div><div><b>${p(h)}</b><span>giờ</span></div><div><b>${p(m)}</b><span>phút</span></div><div><b>${p(s)}</b><span>giây</span></div>`}
+const ticker=setInterval(tick,1000);
+$('#d0').value=isoD(S0());$('#dx').value=isoD(DL());
+$('#d0').addEventListener('change',e=>{if(parseD(e.target.value)){ST.d0=e.target.value;save();cdDraw()}});
+$('#dx').addEventListener('change',e=>{if(parseD(e.target.value)){ST.dx=e.target.value;save();cdDraw()}});
+
+/* ---------- mindmap ---------- */
+const MM=[
+['Nghe','Listening · 40′ · 35 câu','--c1',[['1','P1: thông báo, hướng dẫn ngắn (8 câu)'],['1','Đọc trước câu hỏi, gạch chân từ khóa'],['12','P2: 3 hội thoại: ai nói gì, thái độ ra sao'],['2','P3: bài giảng, ghi chú bằng ký hiệu'],['2','Bẫy diễn đạt lại và thông tin bị đính chính'],['3','Nghe podcast học thuật ở tốc độ 1.0–1.25x']]],
+['Đọc','Reading · 60′ · 4 bài · 40 câu','--c2',[['1','Ý chính · chi tiết · quy chiếu'],['1','Đọc lướt 1–2′ mỗi bài, rồi đọc quét'],['2','Suy luận · mục đích · thái độ tác giả'],['2','Đoán nghĩa từ theo ngữ cảnh'],['3','Khoảng 15′ mỗi bài, bài 4 khó nhất'],['3','Câu NOT/EXCEPT: gạch bỏ dần từng đáp án']]],
+['Viết','Writing · 60′','--c3',[['1','Bài 1: thư/email ~120 từ (1/3 điểm), 20′'],['1','Bài 2: luận ≥250 từ (2/3 điểm), 40′'],['1','Trang trọng và thân mật: chọn giọng văn đúng'],['2','4 dạng luận: ý kiến · thảo luận · giải pháp · ưu nhược'],['2','C1: câu phức đa dạng, collocation, hedging'],['3','Ngân hàng ý tưởng cho 8 chủ đề'],['3','Soát lỗi 3–5′ cuối giờ']]],
+['Nói','Speaking · 12′ · 3 phần','--c4',[['1','P1: tương tác xã hội, khung A-R-E'],['2','P2: thảo luận giải pháp, chọn 1 trong 3'],['2','P3: phát triển chủ đề và câu hỏi mở rộng'],['1','Phát âm: trọng âm, nối âm, ngữ điệu'],['3','Ghi âm, tự chấm độ trôi chảy'],['3','Từ nối diễn ngôn và cách nói rào đón tự nhiên']]],
+['Ngữ pháp','Grammar C1','--c5',[['1','Thì và thể nâng cao'],['1','Câu điều kiện hỗn hợp'],['1','Bị động khách quan: It is believed…'],['2','Đảo ngữ · câu chẻ'],['2','Mệnh đề phân từ · giả định cách'],['3','Danh hóa và cách nói rào đón trong văn học thuật']]],
+['Từ vựng','Vocabulary','--c6',[['1','Academic Word List'],['1','Từ nối diễn ngôn'],['2','Collocation theo 8 chủ đề'],['2','Diễn đạt lại và từ đồng nghĩa'],['3','Idiom, phrasal verb dùng tự nhiên khi nói']]],
+['Chiến thuật thi','Exam strategy','--c7',[['1','Đề chẩn đoán ở tuần 1'],['123','Sổ lỗi cập nhật hằng ngày'],['3','2 đề thi thử đủ giờ mỗi tuần'],['3','C1 = trung bình 4 kỹ năng ≥ 8,5'],['3','Quản lý thời gian từng phần']]]];
+$('#brs').innerHTML=MM.map(b=>`<li style="--c:var(${b[2]})"><div class="bn">${b[0]}<small>${b[1]}</small></div><div class="lvs">${b[3].map(x=>`<span class="lf" data-l="${x[0]}"><i>T${x[0].split('').join('·')}</i>${esc(x[1])}</span>`).join('')}</div></li>`).join('');
+
+/* ---------- grammar ---------- */
+const G={1:[
+["Present perfect và past simple","Present perfect nối quá khứ với hiện tại; past simple dùng cho thời điểm đã xác định","Unemployment has fallen sharply since 2020.","Tỷ lệ thất nghiệp đã giảm mạnh kể từ năm 2020."],
+["Present perfect continuous","Nhấn mạnh một quá trình kéo dài đến hiện tại","Researchers have been studying this issue for decades.","Các nhà nghiên cứu đã nghiên cứu vấn đề này suốt nhiều thập kỷ."],
+["Future perfect / future continuous","Việc sẽ hoàn thành trước một mốc trong tương lai","By 2030, many jobs will have been transformed by automation.","Đến năm 2030, nhiều công việc sẽ đã bị tự động hóa làm thay đổi."],
+["Câu điều kiện hỗn hợp","If + past perfect, would + V (kết quả ở hiện tại)","If I had studied abroad, I would be more confident now.","Nếu tôi đã đi du học, giờ tôi sẽ tự tin hơn."],
+["Động từ khuyết thiếu chỉ suy đoán ở quá khứ","must / can't / might have + V3","She can't have received my email; she was offline all day.","Cô ấy không thể nào đã nhận được email của tôi; cả ngày cô ấy không lên mạng."],
+["Bị động khách quan","It is believed that… / X is said to…","It is widely believed that education reduces inequality.","Nhiều người tin rằng giáo dục giúp giảm bất bình đẳng."],
+["Mệnh đề quan hệ rút gọn","Dùng V-ing / V3 thay cho who/which + động từ","The policy introduced last year has proved effective.","Chính sách được đưa ra năm ngoái đã chứng tỏ hiệu quả."],
+["Gerund và to-infinitive đổi nghĩa","remember / stop / regret / try + V-ing hoặc to V","I regret to inform you that the event has been cancelled.","Tôi rất tiếc phải thông báo rằng sự kiện đã bị hủy."],
+["So sánh nâng cao","the more… the more · far / considerably + so sánh hơn","The more you practise, the more fluent you become.","Càng luyện tập nhiều, bạn càng nói trôi chảy."],
+["Danh từ đếm được / không đếm được trong văn học thuật","research, evidence, information không thêm s · a significant number of","There is growing evidence that sleep affects memory.","Ngày càng có nhiều bằng chứng cho thấy giấc ngủ ảnh hưởng đến trí nhớ."]],
+2:[
+["Đảo ngữ với trạng từ phủ định","Not only / Never / Rarely / Hardly… when / No sooner… than","Not only does pollution harm our health, but it also damages the economy.","Ô nhiễm không chỉ hại sức khỏe mà còn gây thiệt hại cho nền kinh tế."],
+["Đảo ngữ câu điều kiện","Had / Should / Were + chủ ngữ…","Had the government acted earlier, the crisis could have been avoided.","Nếu chính phủ hành động sớm hơn, cuộc khủng hoảng đã có thể tránh được."],
+["Câu chẻ","It is… that… / What… is…","What concerns me most is the lack of funding for schools.","Điều khiến tôi lo ngại nhất là việc trường học thiếu kinh phí."],
+["Mệnh đề phân từ","Having + V3 / V3 đứng đầu câu","Faced with rising costs, many small businesses have had to close.","Đối mặt với chi phí tăng cao, nhiều doanh nghiệp nhỏ đã phải đóng cửa."],
+["Giả định cách","It is essential / vital that + S + V nguyên thể","It is essential that every child have access to education.","Điều thiết yếu là mọi trẻ em đều được tiếp cận giáo dục."],
+["Wish / If only / It’s time","Diễn tả mong muốn trái với thực tế","It’s high time we took climate change seriously.","Đã đến lúc chúng ta phải nghiêm túc với biến đổi khí hậu."],
+["Câu nhượng bộ","although / despite / much as / whereas","Much as I admire his work, I cannot agree with his conclusions.","Dù rất ngưỡng mộ công trình của ông ấy, tôi không thể đồng ý với kết luận của ông."],
+["Tỉnh lược và thay thế","so / not / do so / one(s)","Some argue that taxes should rise, but I do not think so.","Một số người cho rằng nên tăng thuế, nhưng tôi không nghĩ vậy."],
+["Nhấn mạnh bằng do / does / did","Trợ động từ đứng trước động từ chính để nhấn mạnh","I do understand your concerns, but the decision is final.","Tôi thực sự hiểu những lo ngại của bạn, nhưng quyết định đã được đưa ra."],
+["Động từ khuyết thiếu chỉ sự phê phán","should have / needn’t have + V3","You needn’t have booked in advance; there were plenty of seats.","Bạn đã không cần đặt trước; còn rất nhiều chỗ."]],
+3:[
+["Danh hóa","Chuyển động từ hoặc tính từ thành danh từ để văn trang trọng hơn","The rapid growth of cities has led to a shortage of housing.","Sự phát triển nhanh của các thành phố đã dẫn đến tình trạng thiếu nhà ở."],
+["Cách nói rào đón (hedging)","tend to / may / it could be argued that","It could be argued that social media tends to polarise public opinion.","Có thể cho rằng mạng xã hội có xu hướng làm phân cực dư luận."],
+["Liên kết bằng this + danh từ","Tóm lại ý câu trước để nối sang câu sau","This trend is likely to continue over the next decade.","Xu hướng này nhiều khả năng sẽ tiếp diễn trong thập kỷ tới."],
+["Nguyên nhân – kết quả trang trọng","stem from / give rise to / result in","Many health problems stem from a sedentary lifestyle.","Nhiều vấn đề sức khỏe bắt nguồn từ lối sống ít vận động."],
+["Đối lập trang trọng","whereas / while / on the other hand","Urban areas offer more jobs, whereas rural areas offer a lower cost of living.","Thành thị có nhiều việc làm hơn, trong khi nông thôn có chi phí sống thấp hơn."],
+["Đưa ví dụ và dẫn chứng","a case in point is / for instance / such as","A case in point is the success of public bike-sharing schemes.","Một ví dụ điển hình là sự thành công của các chương trình xe đạp công cộng."],
+["Giọng văn trang trọng và thân mật (Viết bài 1)","I am writing to enquire about… và I just wanted to let you know…","I am writing to enquire about the position advertised on your website.","Tôi viết thư này để hỏi về vị trí được đăng tuyển trên trang web của quý công ty."],
+["Kết luận và khuyến nghị","On balance… / It is therefore recommended that…","On balance, I believe the benefits clearly outweigh the drawbacks.","Xét tổng thể, tôi tin rằng lợi ích rõ ràng lớn hơn bất lợi."],
+["Từ nối khi nói","That’s an interesting question. / Well, to be honest…","That’s an interesting question. Well, to be honest, I’ve never thought about it that way.","Đó là một câu hỏi thú vị. Thật lòng mà nói, tôi chưa bao giờ nghĩ theo hướng đó."],
+["Diễn đạt lại đề bài","Đổi từ loại, dùng từ đồng nghĩa, đổi cấu trúc câu","Some people think… → It is often argued that…","Một số người nghĩ… → Người ta thường lập luận rằng…"]]};
+let gLv=1;
+function drawG(){const L=G[gLv],done=L.filter((_,i)=>ST.g[gLv+'-'+i]).length;$('#gbar').style.width=(done/L.length*100)+'%';$('#gcount').textContent=`Đã ôn ${done}/${L.length} điểm của tháng ${gLv}`;
+ $('#gl').innerHTML=L.map((g,i)=>{const k=gLv+'-'+i,d=!!ST.g[k];return`<li class="gi ${d?'done':''}"><input type="checkbox" data-gk="${k}" ${d?'checked':''} aria-label="Đã ôn: ${esc(g[0])}"><div><div class="p">${esc(g[0])}</div><div class="n">${esc(g[1])}</div><div class="e">${esc(g[2])}<small>${esc(g[3])}</small></div></div><button class="ic" data-say="${esc(g[2])}" aria-label="Nghe câu mẫu">${SPK}</button></li>`}).join('')}
+
+/* ---------- reading practice ---------- */
+const PR=[
+{t:'Green spaces on borrowed land',lv:'B2',sec:75,gq:['Tiêu đề nói “đất đi mượn”: theo bạn, vấn đề sẽ là gì?','Bài có thể nêu những lợi ích nào của vườn cộng đồng?','Hãy đoán người viết trung lập hay ủng hộ việc bảo vệ các khu vườn.'],
+ x:`Over the past decade, community gardens have spread rapidly across many large cities. Hundreds of them have been built on land that once lay empty, often by residents with no previous experience of growing food. Supporters argue that the benefits go far beyond fresh vegetables. Several studies suggest that people who garden regularly report lower levels of stress and feel more connected to their neighbours. However, the movement faces a serious obstacle: land. As property prices rise, city councils are often tempted to sell vacant plots to developers rather than lease them cheaply to gardeners. In some cases, gardens that took years to establish have disappeared within weeks. Campaigners now argue that gardens should be protected in planning law in the same way as parks. Without such protection, they warn, these green spaces will remain fragile, depending on the goodwill of local politicians rather than on secure legal status.`,
+ v:'Trong mười năm qua, vườn cộng đồng lan rộng nhanh ở nhiều thành phố lớn… Người ủng hộ cho rằng lợi ích vượt xa rau sạch: người làm vườn thường xuyên ít căng thẳng hơn và gắn bó với hàng xóm hơn. Tuy nhiên phong trào gặp trở ngại lớn là đất: khi giá đất tăng, chính quyền dễ bán đất trống cho nhà đầu tư. Các nhà vận động muốn luật quy hoạch bảo vệ vườn như công viên; nếu không, những không gian xanh này sẽ luôn mong manh.',
+ sk:['What is the passage mainly about?',['How to start a community garden','The benefits of community gardens and the threat posed by the lack of secure land','Why property prices are rising in cities','The health effects of eating fresh vegetables'],1],
+ sc:[['Detail','According to the passage, people who garden regularly…',['earn more money','report lower stress levels','eat only vegetables','work for city councils'],1,'Từ khóa “garden regularly” → câu “people who garden regularly report lower levels of stress”.'],
+ ['Reference','The word “they” in “they warn” refers to…',['politicians','developers','campaigners','residents'],2,'Danh từ số nhiều gần nhất, hợp nghĩa: “Campaigners now argue…”.'],
+ ['Inference','It can be inferred that, at present, many gardens…',['are protected like parks','depend on the goodwill of politicians','are owned by gardeners','are becoming more profitable'],1,'Câu cuối: “will remain fragile, depending on the goodwill of local politicians”, tức hiện chưa có tư cách pháp lý vững chắc.']]},
+{t:'The myth of multitasking',lv:'C1',sec:100,gq:['“Myth” nghĩa là điều mọi người tin nhưng sai. Vậy điều sai ở đây là gì?','Bài sẽ dùng loại bằng chứng nào: nghiên cứu, ví dụ hay ý kiến?','Hãy tìm từ đối lập “Yet”: ý chính thường nằm sau nó.'],
+ x:`For years, the ability to multitask was celebrated as an essential skill of modern working life. Job advertisements demanded it, and many employees regarded it as a badge of honour. Yet a growing body of research paints a rather different picture. What we call multitasking, psychologists argue, is in fact rapid task-switching: the brain does not perform two demanding tasks at once but alternates between them, and each switch carries a small cost. These costs accumulate. People who are interrupted while working tend to take longer to complete tasks and make more errors than those who work without interruption. Paradoxically, heavy multitaskers often rate their own performance more highly than light multitaskers do, suggesting that the habit may distort our ability to judge how well we are working. None of this means that switching tasks is always harmful; routine activities such as walking and talking can be combined with little difficulty. The problem arises when both tasks require conscious attention. Some organisations have responded by introducing “focus hours”, periods in which meetings and messages are discouraged.`,
+ v:'Khả năng làm nhiều việc cùng lúc từng được tôn vinh… Nhưng nghiên cứu cho thấy đó thực chất là chuyển đổi nhanh giữa các việc, và mỗi lần chuyển đều tốn một ít “chi phí”. Người bị ngắt quãng làm chậm hơn, sai nhiều hơn. Nghịch lý là người hay làm nhiều việc cùng lúc lại tự đánh giá mình cao hơn. Việc chuyển đổi không phải lúc nào cũng có hại (đi bộ và nói chuyện), vấn đề nảy sinh khi cả hai việc đều cần tập trung. Một số tổ chức đã đưa ra “giờ tập trung”.',
+ sk:['Which of the following best expresses the main idea?',['Employers should stop advertising for multitaskers','Combining demanding tasks is less efficient than people commonly believe','Walking and talking at the same time is dangerous','Focus hours are popular among employees'],1],
+ sc:[['Detail','According to psychologists, “multitasking” is actually…',['a skill that improves with age','rapid switching between tasks','a way to reduce errors','doing routine tasks only'],1,'Câu “is in fact rapid task-switching”.'],
+ ['Vocabulary','The phrase “a badge of honour” is closest in meaning to…',['something to be proud of','an official award','a cause of stress','a job requirement'],0,'Ngữ cảnh: nhân viên coi đó là điều đáng tự hào.'],
+ ['Purpose','Why does the author mention “walking and talking”?',['To prove multitasking is always harmful','To show that combining routine activities causes little difficulty','To describe a focus hour','To criticise employers'],1,'Câu ví dụ đi sau “None of this means that switching tasks is always harmful”.'],
+ ['Inference','What does the author suggest about heavy multitaskers?',['They make fewer errors','They tend to overestimate their own performance','They prefer focus hours','They avoid interruptions'],1,'Từ thái độ “Paradoxically… rate their own performance more highly… may distort our ability to judge”.']]},
+{t:'Should museums give back what they hold?',lv:'C1',sec:110,gq:['Đây là bài tranh luận: hai phía là ai, mỗi phía đưa ra lý lẽ gì?','Tìm các từ báo hiệu đổi hướng: however, though, whether.','Thái độ của tác giả nằm ở đâu? Hãy tìm “remains open to question”.'],
+ x:`Few debates in the cultural world have become as heated as the question of whether museums should return objects taken from other countries during periods of colonial rule. For critics of the current situation, the case is straightforward: items acquired through force or under unequal conditions were never legitimately owned, and keeping them perpetuates a historical injustice. Museum directors, however, have traditionally offered a range of counter-arguments. Some claim that their institutions provide better conditions for conservation; others insist that “universal museums” allow millions of visitors to encounter world cultures side by side. In recent years, though, these positions have softened considerably. A number of European institutions have begun returning selected items or agreeing to long-term loans, often after detailed research into how the objects were originally obtained. Such provenance research has itself become a growing field. Whether these steps represent a genuine change of attitude or merely a strategic response to public pressure remains open to question. What seems clear is that the old assumption that museums may simply keep what they hold is no longer accepted without challenge.`,
+ v:'Hiếm có cuộc tranh luận nào gay gắt bằng việc bảo tàng có nên trả lại hiện vật lấy từ nước khác thời thuộc địa hay không. Phía phê phán cho rằng hiện vật có được bằng vũ lực thì chưa bao giờ là sở hữu hợp pháp. Giám đốc bảo tàng phản biện: bảo quản tốt hơn, “bảo tàng toàn cầu” giúp hàng triệu người tiếp cận văn hóa thế giới. Gần đây lập trường đã mềm đi: một số bảo tàng châu Âu bắt đầu trả lại hoặc cho mượn dài hạn sau khi nghiên cứu nguồn gốc. Đó là thay đổi thật hay chỉ là phản ứng trước áp lực dư luận thì vẫn còn bỏ ngỏ; nhưng rõ ràng giả định cũ không còn được chấp nhận mặc nhiên.',
+ sk:['What is the passage mainly about?',['The history of colonial rule in Europe','The debate over returning colonial-era objects and how museums’ positions are shifting','How museums conserve ancient objects','Why universal museums attract millions of visitors'],1],
+ sc:[['Detail','Which argument have museum directors used?',['Objects were legally purchased at fair prices','Museums can provide better conditions for conservation','Visitors no longer care about history','Provenance research is too expensive'],1,'Câu “Some claim that their institutions provide better conditions for conservation”.'],
+ ['Vocabulary','“Provenance research” most likely refers to research into…',['the value of an object','the origin and ownership history of an object','visitor numbers','conservation techniques'],1,'Ngữ cảnh ngay trước: “research into how the objects were originally obtained”.'],
+ ['Attitude','What is the author’s view of museums’ motives for returning items?',['Clearly sincere','Clearly dishonest','Uncertain','Irrelevant'],2,'“Whether… genuine… or merely strategic… remains open to question” → chưa chắc chắn.'],
+ ['Inference','The final sentence implies that…',['museums will soon return all objects','museums’ right to keep everything is now being questioned','the debate has ended','critics have changed their minds'],1,'“no longer accepted without challenge”.']]}];
+let pi=0,PS=null,tmr=null;
+function drawP(){clearInterval(tmr);const p=PR[pi];PS={st:0};
+ $('#prac').innerHTML=`<p class="step">Bước 1 · Câu hỏi định hướng (trước khi đọc)</p><h3>${esc(p.t)} <span class="mut" style="font-size:15px;font-weight:600">· ${p.lv}</span></h3><ul class="gq">${p.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+ <p class="step" style="margin-top:18px">Bước 2 · Đọc lướt trong ${p.sec} giây</p><p class="mut" style="margin:0">Hết giờ, bài sẽ bị làm mờ và bạn trả lời câu hỏi ý chính.</p>
+ <div class="row"><button class="btn pri" id="skgo">Bắt đầu đọc lướt</button></div><div class="timer" hidden id="tm"><i></i></div>
+ <div class="txt blur" id="txt" aria-hidden="true">${esc(p.x)}</div><div id="qs"></div>`}
+function startSkim(){const p=PR[pi];$('#skgo').disabled=true;$('#txt').classList.remove('blur');$('#txt').removeAttribute('aria-hidden');const tm=$('#tm');tm.hidden=false;const bar=tm.firstElementChild,t0=Date.now(),T=p.sec*1000;
+ tmr=setInterval(()=>{const r=1-(Date.now()-t0)/T;bar.style.width=Math.max(0,r*100)+'%';if(r<=0)endSkim()},100);
+ $('#skgo').insertAdjacentHTML('afterend','<button class="btn" id="skdone">Đọc xong rồi</button>')}
+function endSkim(){clearInterval(tmr);if(PS.st)return;PS.st=1;const p=PR[pi];$('#txt').classList.add('blur');$('#tm').hidden=true;const b=$('#skdone');if(b)b.remove();
+ $('#qs').innerHTML=qHTML('Main idea',p.sk[0],p.sk[1],'sk')+'<div class="fb" id="fb-sk"></div><div id="scan"></div>'}
+function qHTML(tag,q,opts,id){return`<div class="q"><span class="qtag">${esc(tag)}</span><b>${esc(q)}</b><div class="opts">${opts.map((o,i)=>`<button class="opt" data-q="${id}" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`}
+function ans(id,i){const p=PR[pi],q=id==='sk'?p.sk:p.sc[+id.slice(2)],ai=id==='sk'?2:2;const bs=$$(`.opt[data-q="${id}"]`);if(bs[0].disabled)return;
+ const right=id==='sk'?q[2]:q[3],ok=i===right;bs.forEach((b,j)=>{b.disabled=true;if(j===right)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+ if(id==='sk'){const f=$('#fb-sk');f.textContent=ok?'Đúng! Bạn đã nắm được ý chính.':'Chưa đúng. Ý chính phải bao trùm cả bài, không chỉ một đoạn.';f.style.color=ok?'var(--ok)':'var(--bad)';
+  $('#txt').classList.remove('blur');PS.t0=Date.now();PS.n=0;PS.ok=0;
+  $('#scan').innerHTML=`<p class="step" style="margin-top:20px">Bước 3 · Đọc quét: đọc câu hỏi, gạch chân từ khóa, rồi tìm trong bài</p>`+p.sc.map((s,k)=>qHTML(s[0],s[1],s[2],'sc'+k)+`<div class="fb" id="fb-sc${k}"></div>`).join('')+'<div id="fin"></div>'}
+ else{const k=+id.slice(2),f=$('#fb-sc'+k);f.textContent=(ok?'Đúng! ':'Chưa đúng. ')+q[4];f.style.color=ok?'var(--ok)':'var(--bad)';PS.n++;PS.ok+=ok?1:0;
+  if(PS.n===p.sc.length){const s=Math.round((Date.now()-PS.t0)/1000);$('#fin').innerHTML=`<p class="step" style="margin-top:20px">Bước 4 · Học sâu</p><p>Đọc quét: đúng ${PS.ok}/${p.sc.length} trong ${s} giây (khi thi thật, mỗi bài khoảng 15 phút cho 10 câu). Giờ hãy đọc kỹ, gạch 5 collocation đáng học và trả lời 6 câu hỏi vàng bằng tiếng Anh.</p><div class="row"><button class="btn" id="svi">Hiện tóm tắt tiếng Việt</button><button class="btn" data-say="${esc(p.x)}">Nghe cả bài</button><button class="btn pri" id="again">Làm lại</button></div>`}}}
+
+const CAN={'Nghe':['Hiểu bài giảng 5 phút mà không cần nghe lại','Nhận ra thái độ, quan điểm của người nói','Ghi chú được ý chính và số liệu','Đúng từ 30/35 câu khi thi thử'],
+'Đọc':['Đọc một bài C1 và trả lời 10 câu trong 15 phút','Làm đúng câu suy luận và thái độ','Đoán được nghĩa từ lạ qua ngữ cảnh','Đúng từ 34/40 câu khi thi thử'],
+'Viết':['Viết thư đúng giọng, đủ 3 ý trong 20 phút','Viết luận 250+ từ, có phản biện, trong 40 phút','Dùng 3+ cấu trúc C1 trong một bài','Ít hơn 3 lỗi ngữ pháp mỗi bài'],
+'Nói':['Trả lời Phần 1 theo khung A-R-E thật tự nhiên','So sánh và bảo vệ được giải pháp đã chọn','Nói Phần 3 đủ thời gian, không ngắt quãng lâu','Dùng từ nối và cách nói rào đón tự nhiên']};
+$('#can').innerHTML=Object.keys(CAN).map(sk=>`<div class="card"><h3>${sk}</h3>${CAN[sk].map((c,i)=>{const k=sk+'-'+i;return`<label><input type="checkbox" data-ck="${esc(k)}" ${ST.c[k]?'checked':''}>${esc(c)}</label>`}).join('')}</div>`).join('');
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.say)return say(t.dataset.say);
+ if(t.dataset.f!==undefined){$$('#mmf .btn').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#mm').className='mm'+(t.dataset.f!=='0'?' f'+t.dataset.f:'');return}
+ if(t.dataset.g){gLv=+t.dataset.g;$$('#gtab .btn').forEach(b=>b.setAttribute('aria-pressed',b===t));drawG();return}
+ if(t.dataset.p){pi=+t.dataset.p;$$('#ptab .btn').forEach(b=>b.setAttribute('aria-pressed',b===t));drawP();return}
+ if(t.id==='skgo')return startSkim();if(t.id==='skdone')return endSkim();
+ if(t.dataset.q)return ans(t.dataset.q,+t.dataset.i);
+ if(t.id==='svi'){const x=$('#txt'),ex=x.querySelector('.vi');if(ex){ex.remove();return}const s=document.createElement('span');s.className='vi';s.textContent=PR[pi].v;x.appendChild(s);return}
+ if(t.id==='again')return drawP()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.gk){ST.g[t.dataset.gk]=t.checked;save();drawG();const n=$(`[data-gk="${t.dataset.gk}"]`);if(n)n.focus()}if(t.dataset.ck){ST.c[t.dataset.ck]=t.checked;save()}});
+cdDraw();drawG();drawP();
+}
+</script></body></html>
